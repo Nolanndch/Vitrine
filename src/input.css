@@ -51,8 +51,8 @@
 #takuzo-glass .g-orb:before{inset:5%;background:linear-gradient(128deg,#fff0 12%,#ffffffb3 20%,#fff0 32%,#fff0 72%,#fff6 86%,#fff0);border-radius:50%;opacity:var(--g-shine)}
 #takuzo-glass .g-orb:after{content:'';position:absolute;inset:1.5%;border-radius:50%;border-top:2px solid #fff;border-right:1px solid #ffffff90;transform:rotate(-26deg);pointer-events:none}
 #takuzo-glass .g-orb:hover{--scale:1.09;box-shadow:inset 4px 4px 12px #fff,inset -5px -8px 15px #00000012,0 26px 35px -20px #0005,0 2px 5px #00000013}
-#takuzo-glass .g-orb-a{width:152px;left:-31px;top:75px;--gx:25%;--gy:22%}
-#takuzo-glass .g-orb-b{width:118px;right:10px;top:198px;--gx:29%;--gy:20%}
+#takuzo-glass .g-orb-a{width:152px;left:clamp(20px,3vw,48px);top:75px;--gx:25%;--gy:22%}
+#takuzo-glass .g-orb-b{width:118px;right:clamp(20px,3vw,48px);top:198px;--gx:29%;--gy:20%}
 #takuzo-glass .g-orb-c{width:62px;left:16%;bottom:33px;--gx:30%;--gy:18%}
 #takuzo-glass .g-orb-d{width:40px;right:22%;top:24px;--gx:30%;--gy:18%}
 #takuzo-glass .g-clients{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:28px;margin:0 40px 24px;padding:20px 26px;border-radius:26px;flex-wrap:wrap}
@@ -141,14 +141,18 @@
 #takuzo-glass .g-cost-note{font-size:10px;color:#777;line-height:1.7;margin-top:15px!important}
 #takuzo-glass .g-contact-quote{padding:15px 19px;border-radius:16px;background:#f3f3f3;font-size:12px;line-height:1.8;margin-bottom:20px}
 @keyframes g-ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(14);opacity:0}}
+@media(max-width:1100px){
+ #takuzo-glass .g-home .g-orb-a{width:90px;top:17px}
+ #takuzo-glass .g-home .g-orb-b{width:92px;top:258px}
+}
 @media(max-width:760px){
  #takuzo-glass .g-header{padding:22px 24px;gap:18px;flex-wrap:wrap}
  #takuzo-glass .g-nav{gap:1px}
  #takuzo-glass .g-nav a{padding:9px 13px;font-size:11px}
  #takuzo-glass h1{font-size:44px;max-width:540px}
  #takuzo-glass .g-home{padding:48px 38px 32px;min-height:530px}
- #takuzo-glass .g-orb-a{width:100px;left:-42px;top:110px}
- #takuzo-glass .g-orb-b{width:84px;right:-28px;top:245px}
+ #takuzo-glass .g-home .g-orb-a{width:80px;left:16px;top:22px}
+ #takuzo-glass .g-home .g-orb-b{width:70px;right:16px;top:245px}
  #takuzo-glass .g-orb-c{width:52px;left:12%;bottom:24px}
  #takuzo-glass .g-orb-d{right:15%;width:29px;top:8px}
  #takuzo-glass .g-clients{margin:0 24px 22px;gap:17px 23px;padding:20px}
@@ -169,8 +173,8 @@
  #takuzo-glass .g-pill{padding:15px 20px;min-height:52px}
  #takuzo-glass .g-actions .g-pill{width:100%;max-width:265px;justify-content:space-between}
  #takuzo-glass .g-byline{font-size:9px;letter-spacing:1.3px}
- #takuzo-glass .g-orb-a{width:62px;left:-30px;top:140px}
- #takuzo-glass .g-orb-b{width:65px;right:-30px;top:228px}
+ #takuzo-glass .g-home .g-orb-a{width:clamp(38px,11vw,55px);left:14px;top:18px}
+ #takuzo-glass .g-home .g-orb-b{width:clamp(38px,11vw,55px);right:14px;top:auto;bottom:23px}
  #takuzo-glass .g-orb-c{width:35px;left:15%;bottom:14px}
  #takuzo-glass .g-orb-d{width:22px;right:9%;top:9px}
  #takuzo-glass .g-clients{margin:0 18px 23px;border-radius:24px;padding:18px 12px;gap:13px 19px}
@@ -226,7 +230,7 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .g-nav a{min-height:42px;display:inline-flex;align-items:center}
 #takuzo-glass .g-nav .g-contact[aria-current="page"]{background:#252525;color:#fff}
 #takuzo-glass .g-lang{border-radius:50%;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
-#takuzo-glass .g-home{width:100%;max-width:1280px;margin:0 auto;flex:1;min-height:480px;padding-top:50px;padding-bottom:54px;justify-content:center;overflow:clip}
+#takuzo-glass .g-home{width:100%;flex:1;min-height:480px;padding-top:50px;padding-bottom:54px;justify-content:center;overflow:clip}
 #takuzo-glass .g-home h1{font-size:clamp(37px,4.8vw,62px);max-width:810px}
 #takuzo-glass .g-home .g-lead{font-size:15px;max-width:500px}
 #takuzo-glass .g-clients{width:calc(100% - 80px);max-width:1200px;margin:0 auto 28px}
