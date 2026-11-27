@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing & online estimate — Nolann Duchaussoy · Takuzo</title>
-  <meta name="description" content="Takuzo price simulator: Shopify fixes & redesign from €150, complete Shopify store from €400, custom website from €450.">
+  <meta name="description" content="Estimate your project with Takuzo. Shopify sections from €20, redesign from €150, complete store from €400 and custom website from €450.">
   <meta name="theme-color" content="#fafafa">
 
   <!-- Open Graph / Réseaux sociaux -->
@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
   <link rel="preload" href="../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=2">
 
 
 </head>
@@ -42,16 +42,19 @@
 <h1>Plan your project. Estimate your budget.</h1>
 <p class="page-lead">Choose your service and optional extras. Your estimate updates instantly.</p>
 </div>
-<section class="g-panel g-quote-grid" id="simulateur" aria-label="Price estimator"><div><label class="g-field" for="projectType">Your project<select id="projectType" class="g-select"><option value="refonte">Shopify fixes & redesign</option>
+<section class="g-panel g-quote-grid" id="simulateur" aria-label="Price estimator"><div><label class="g-field" for="projectType">Your project<select id="projectType" class="g-select"><option value="sections">Add sections to Shopify · from €20</option>
+<option value="refonte">Shopify fixes & redesign</option>
 <option value="shopify" selected>Complete Shopify store</option>
 <option value="site">Custom website / Landing page</option>
 <option value="saas">SaaS creation & custom development</option>
 </select>
-</label><div id="quoteOptions"></div>
-<div class="g-included"><h2>Included in the service</h2>
-<p id="quoteIncluded"></p>
+</label>
+<div class="g-included"><h2>What I’ll do for you</h2>
+<ul id="quoteIncluded" class="g-included-list" role="list"></ul>
+<p id="quoteScope" class="g-quote-scope"></p>
 </div>
-<p class="g-cost-note" id="quoteExternal"></p>
+<div id="quoteOptions"></div>
+<p class="g-cost-note" id="quoteExternal" hidden></p>
 </div>
 <aside class="g-summary" aria-label="Your estimate summary"><p class="g-eyebrow">Your estimate</p>
 <div role="status" aria-live="polite" aria-atomic="true"><p class="g-quote-total" id="quoteTotal">€400</p>
@@ -61,7 +64,7 @@
 <p class="g-cost-note">Indicative estimate, confirmed after a discussion.</p>
 </aside>
 </section>
-<noscript><p class="g-panel">Shopify fixes: from €150. Shopify store: from €400. Custom website: from €450. SaaS: custom quote. <a href="contact.html">Contact me for an estimate.</a></p>
+<noscript><p class="g-panel">Shopify sections from €20, Shopify redesign from €150, complete Shopify store from €400 and custom website from €450. Applications are quoted individually. <a href="contact.html">Contact me for an estimate.</a></p>
 </noscript>
 <section class="pricing-help"><h2>Not sure which service to choose yet?</h2>
 <p>The questionnaire helps you clarify your needs before building an estimate.</p>
@@ -70,6 +73,6 @@
 <footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Footer"><a href="studio.html">The studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Legal notice</a></nav>
 <span>Paris · Working remotely</span></footer>
 <script src="../js/site.js" defer></script>
-<script type="module" src="../js/quote.js"></script>
+<script type="module" src="../js/quote.js?v=2"></script>
 </body>
 </html>

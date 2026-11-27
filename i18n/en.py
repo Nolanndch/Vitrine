@@ -442,6 +442,7 @@ JS = [
 # Repli si le presse-papier est indisponible (contact.html)
 ("window.prompt('Adresse email :'", "window.prompt('Email address:'"),
 # Données structurées JSON-LD (index.html)
+('"name": "Ajout de sections Shopify"', '"name": "Add sections to Shopify"'),
 ('"description": "Studio de création de boutiques Shopify et de sites web sur mesure pour les marques indépendantes qui vendent par drops."', '"description": "Studio building Shopify stores and custom websites for independent brands that sell in drops."'),
 ('"name": "Retouches & refonte Shopify"', '"name": "Shopify fixes & redesign"'),
 ('"name": "Boutique Shopify complète"', '"name": "Complete Shopify store"'),

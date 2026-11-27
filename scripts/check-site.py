@@ -63,7 +63,7 @@ for path, page in pages.items():
 
 for script in ROOT.glob('js/*.js'):
     for relative in re.findall(r"\bfrom\s+['\"]([^'\"]+)['\"]", script.read_text()):
-        if relative.startswith('.') and not (script.parent / relative).exists():
+        if relative.startswith('.') and not (script.parent / unquote(urlsplit(relative).path)).exists():
             errors.append(f'{script.name}: missing import {relative}')
 
 if errors:

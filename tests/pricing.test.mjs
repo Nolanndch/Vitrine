@@ -2,6 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getQuote, quoteDelay, contactURL, formatMoney } from '../js/pricing.js';
 
+test('one or two simple sections are priced separately from a redesign', () => {
+  assert.equal(getQuote('sections').total, 20);
+  const quote = getQuote('sections', ['second', 'second', 'seo']);
+  assert.equal(quote.total, 40);
+  assert.equal(contactURL(quote), 'contact.html?besoin=sections&estimation=1&options=second');
+  assert.equal(getQuote('refonte', ['second']).total, 150);
+});
 test('a redesign keeps the short delay until all three existing extras are selected', () => {
   assert.equal(getQuote('refonte').total, 150);
   assert.equal(quoteDelay(getQuote('refonte', ['countdown', 'bilingual']), false), '3 jours à 1 semaine');

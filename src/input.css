@@ -271,28 +271,42 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .project-spec dl div{display:flex;gap:7px}
 #takuzo-glass .project-spec dd{margin:0}
 #takuzo-glass .guide{padding:32px 36px;margin-bottom:32px}
-#takuzo-glass .guide-top{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-bottom:18px}
-#takuzo-glass .guide-count{font-size:12px;color:#777;white-space:nowrap}
-#takuzo-glass .guide-intro{font-size:13px;color:#666;line-height:1.8;max-width:680px;margin:13px 0 24px}
+#takuzo-glass .guide-top{display:flex;gap:10px 20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:13px}
+#takuzo-glass .guide-top h2{margin:0}
+#takuzo-glass .guide-count{font-size:12px;color:#595959;white-space:nowrap}
+#takuzo-glass .guide progress{display:block;width:100%;height:4px;margin:0 0 22px;border:0;border-radius:4px;background:#e6e6e6;accent-color:#333}
+#takuzo-glass .guide progress::-webkit-progress-bar{border-radius:4px;background:#e6e6e6}
+#takuzo-glass .guide progress::-webkit-progress-value{border-radius:4px;background:#333;transition:width .2s ease-out}
+#takuzo-glass .guide progress::-moz-progress-bar{border-radius:4px;background:#333}
+#takuzo-glass .guide-intro{font-size:14px;color:#595959;line-height:1.7;max-width:64ch;margin:0 0 22px}
 #takuzo-glass .guide fieldset{min-width:0;padding:0;border:0;margin:0}
-#takuzo-glass .guide legend{font-size:18px;font-weight:500;line-height:1.5;margin-bottom:18px}
+#takuzo-glass .guide legend{font-size:19px;font-weight:600;line-height:1.5;margin-bottom:16px}
 #takuzo-glass .guide-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#takuzo-glass .guide-answer{display:flex;align-items:flex-start;gap:13px;padding:18px;border-radius:19px;background:#fafafa;border:1px solid #e5e5e5;min-height:92px;cursor:pointer}
+#takuzo-glass .guide-answer{display:flex;align-items:flex-start;gap:13px;padding:18px;border-radius:19px;background:#fafafa;border:1px solid #dedede;min-height:92px;cursor:pointer;transition:border-color .15s,background .15s}
+#takuzo-glass .guide-answer:hover{border-color:#888;background:#f4f4f4}
 #takuzo-glass .guide-answer:has(input:checked){border-color:#333;background:#f1f1f1;box-shadow:inset 0 1px 0 #fff,0 4px 10px #00000005}
+#takuzo-glass .guide-answer:has(input:focus-visible){outline:2px solid #444;outline-offset:2px}
 #takuzo-glass .guide-answer input{margin-top:4px;width:16px;height:16px;accent-color:#222;flex:none}
-#takuzo-glass .guide-answer strong{display:block;font-size:13px;font-weight:600}
-#takuzo-glass .guide-answer small{display:block;font-size:12px;line-height:1.7;color:#777;margin-top:5px}
+#takuzo-glass .guide-answer strong{display:block;font-size:14px;font-weight:600}
+#takuzo-glass .guide-answer small{display:block;font-size:13px;line-height:1.55;color:#595959;margin-top:5px}
 #takuzo-glass .guide-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
-#takuzo-glass .guide .g-cost-note{font-size:11px}
-#takuzo-glass .guide-result{border-top:1px solid #e3e3e3;padding-top:23px}
-#takuzo-glass .guide-result h3{font-size:25px;font-weight:500;letter-spacing:-.6px;line-height:1.35;margin-bottom:15px}
-#takuzo-glass .guide-result p{font-size:13px;color:#666;line-height:1.8;margin-bottom:15px;max-width:750px}
-#takuzo-glass .guide-result .result-preparation{padding:18px 20px;background:#f6f6f6;border-radius:17px;margin-top:20px}
-#takuzo-glass .guide-result .result-preparation strong{font-weight:600;color:#333}
-#takuzo-glass .service-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 45px}
+#takuzo-glass .guide-actions button:disabled{opacity:.6;cursor:default}
+#takuzo-glass .guide-result h3{font-size:26px;font-weight:600;letter-spacing:-.6px;line-height:1.35;margin-bottom:10px}
+#takuzo-glass .guide-result p{font-size:14px;color:#595959;line-height:1.65;max-width:70ch}
+#takuzo-glass .guide-result-summary{display:flex;flex-wrap:wrap;gap:12px 32px;margin:18px 0}
+#takuzo-glass .guide-result strong{display:block;font-size:13px;font-weight:700;color:#333;margin-bottom:3px}
+#takuzo-glass .guide-result .result-preparation{padding:16px 18px;background:#f3f3f3;border-radius:17px}
+#takuzo-glass .guide-result .guide-price{color:#333;font-weight:600;margin-top:16px}
+@media(prefers-reduced-motion:no-preference){
+ #takuzo-glass .guide fieldset,#takuzo-glass .guide-result{animation:guide-appear .2s ease-out}
+ @keyframes guide-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ #takuzo-glass .guide-answer,#takuzo-glass .guide progress::-webkit-progress-value{transition:none}
+}
+#takuzo-glass .service-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 45px}
 #takuzo-glass .service-index a{border-radius:22px;padding:21px 18px;display:flex;align-items:center;gap:12px}
-#takuzo-glass .service-index a span{font-size:10px;color:#888}
-#takuzo-glass .service-index a span:last-child{margin-left:auto;font-size:16px}
+#takuzo-glass .service-index a span{margin-left:auto;font-size:16px;color:#888}
 #takuzo-glass .service-index strong{font-size:12px;line-height:1.6;font-weight:500}
 #takuzo-glass .service-detail{border-top:1px solid #ddd;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:60px;padding:45px 8px 55px;scroll-margin-top:25px}
 #takuzo-glass .service-detail h2{font-size:29px;line-height:1.3;letter-spacing:-.8px;font-weight:500;max-width:350px;margin:16px 0}
@@ -319,8 +333,11 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .service-faq h2{margin-bottom:25px}
 #takuzo-glass .service-faq details:last-child{padding-bottom:0}
 #takuzo-glass .g-quote-grid{grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr);gap:45px}
-#takuzo-glass .g-included h2{font-size:13px;font-weight:600;letter-spacing:0;margin-bottom:12px}
-#takuzo-glass .g-included p{font-size:13px;line-height:1.8}
+#takuzo-glass .g-included h2{font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:12px;color:#252525}
+#takuzo-glass .g-included-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+#takuzo-glass .g-included-list li{display:flex;align-items:baseline;gap:8px;max-width:100%;padding:7px 12px;border:1px solid #e1e1e1;border-radius:18px;background:#fafafa;color:#262626;font-size:13px;line-height:1.5}
+#takuzo-glass .g-included-list li span{font-weight:700;flex:none}
+#takuzo-glass .g-quote-scope{padding:12px 15px;margin-top:15px;border-left:2px solid #666;background:#f3f3f3;border-radius:0 12px 12px 0;color:#424242;font-size:13px;line-height:1.65}
 #takuzo-glass .g-field{font-size:13px}
 #takuzo-glass .g-select{font-size:13px;min-height:49px}
 #takuzo-glass .g-options-title{font-size:13px}
@@ -426,11 +443,9 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .guide h2{font-size:25px}
  #takuzo-glass .guide legend{font-size:17px}
  #takuzo-glass .guide-actions .g-pill{padding:13px 16px;font-size:11px;min-height:48px}
- #takuzo-glass .guide .g-eyebrow{font-size:9px;letter-spacing:1.1px}
  #takuzo-glass .service-index{gap:9px;margin-bottom:28px}
  #takuzo-glass .service-index a{padding:17px 13px;gap:8px}
  #takuzo-glass .service-index strong{font-size:11px}
- #takuzo-glass .service-index a>span:first-child{display:none}
  #takuzo-glass .service-copy .service-prepare{padding:21px}
  #takuzo-glass .service-copy{font-size:13px}
  #takuzo-glass .service-detail h2{font-size:26px}

@@ -20,7 +20,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tarifs & estimation en ligne — Nolann Duchaussoy · Takuzo</title>
-  <meta name="description" content="Simulateur de tarif Takuzo : retouches & refonte Shopify dès 150 €, boutique Shopify complète dès 400 €, site web sur mesure dès 450 €.">
+  <meta name="description" content="Estimez votre projet avec Takuzo. Sections Shopify dès 20 €, refonte dès 150 €, boutique complète dès 400 € et site web sur mesure dès 450 €.">
   <meta name="theme-color" content="#fafafa">
 
   <!-- Open Graph / Réseaux sociaux -->
@@ -43,7 +43,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 
 
 </head>
@@ -58,16 +58,19 @@
 <h1>Composez votre projet. Estimez son budget.</h1>
 <p class="page-lead">Choisissez votre prestation et ses options. Le montant se met à jour immédiatement.</p>
 </div>
-<section class="g-panel g-quote-grid" id="simulateur" aria-label="Simulateur de tarif"><div><label class="g-field" for="projectType">Votre projet<select id="projectType" class="g-select"><option value="refonte">Retouches & refonte Shopify</option>
+<section class="g-panel g-quote-grid" id="simulateur" aria-label="Simulateur de tarif"><div><label class="g-field" for="projectType">Votre projet<select id="projectType" class="g-select"><option value="sections">Ajout de sections Shopify · dès 20 €</option>
+<option value="refonte">Retouches & refonte Shopify</option>
 <option value="shopify" selected>Boutique Shopify complète</option>
 <option value="site">Site web sur mesure / Landing page</option>
 <option value="saas">Création de SaaS & développement sur mesure</option>
 </select>
-</label><div id="quoteOptions"></div>
-<div class="g-included"><h2>Inclus dans la prestation</h2>
-<p id="quoteIncluded"></p>
+</label>
+<div class="g-included"><h2>Ce que je fais pour vous</h2>
+<ul id="quoteIncluded" class="g-included-list" role="list"></ul>
+<p id="quoteScope" class="g-quote-scope"></p>
 </div>
-<p class="g-cost-note" id="quoteExternal"></p>
+<div id="quoteOptions"></div>
+<p class="g-cost-note" id="quoteExternal" hidden></p>
 </div>
 <aside class="g-summary" aria-label="Récapitulatif de votre estimation"><p class="g-eyebrow">Votre estimation</p>
 <div role="status" aria-live="polite" aria-atomic="true"><p class="g-quote-total" id="quoteTotal">400 €</p>
@@ -77,7 +80,7 @@
 <p class="g-cost-note">Estimation indicative, confirmée après échange.</p>
 </aside>
 </section>
-<noscript><p class="g-panel">Retouches Shopify : dès 150 €. Boutique Shopify : dès 400 €. Site sur mesure : dès 450 €. SaaS : sur devis. <a href="contact.html">Contactez-moi pour une estimation.</a></p>
+<noscript><p class="g-panel">Ajout de sections Shopify dès 20 €, refonte Shopify dès 150 €, boutique Shopify complète dès 400 € et site sur mesure dès 450 €. Application sur devis. <a href="contact.html">Contactez-moi pour une estimation.</a></p>
 </noscript>
 <section class="pricing-help"><h2>Vous ne savez pas encore quelle prestation choisir ?</h2>
 <p>Le questionnaire vous aide à préciser votre besoin avant de composer votre estimation.</p>
@@ -86,6 +89,6 @@
 <footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Pied de page"><a href="studio.html">Le studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></nav>
 <span>Paris · Projets à distance</span></footer>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/quote.js"></script>
+<script type="module" src="js/quote.js?v=2"></script>
 </body>
 </html>
