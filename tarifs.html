@@ -43,7 +43,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
 
 </head>
@@ -56,39 +56,79 @@
     </header>
 <main id="main-content" class="page-wrap"><div class="page-heading"><p class="g-eyebrow">Les tarifs</p>
 <h1>Composez votre projet. Estimez son budget.</h1>
-<p class="page-lead">Choisissez votre prestation et ses options. Le montant se met à jour immédiatement.</p>
+<p class="page-lead">Choisissez ce que vous voulez faire pour voir le tarif et ce qui est compris.</p>
 </div>
-<section class="g-panel g-quote-grid" id="simulateur" aria-label="Simulateur de tarif"><div><label class="g-field" for="projectType">Votre projet<select id="projectType" class="g-select"><option value="sections">Ajout de sections Shopify · dès 20 €</option>
-<option value="refonte">Retouches & refonte Shopify</option>
-<option value="shopify" selected>Boutique Shopify complète</option>
-<option value="site">Site web sur mesure / Landing page</option>
-<option value="saas">Création de SaaS & développement sur mesure</option>
-</select>
-</label>
-<div class="g-included"><h2>Ce que je fais pour vous</h2>
-<ul id="quoteIncluded" class="g-included-list" role="list"></ul>
-<p id="quoteScope" class="g-quote-scope"></p>
-</div>
-<div id="quoteOptions"></div>
-<p class="g-cost-note" id="quoteExternal" hidden></p>
-</div>
-<aside class="g-summary" aria-label="Récapitulatif de votre estimation"><p class="g-eyebrow">Votre estimation</p>
-<div role="status" aria-live="polite" aria-atomic="true"><p class="g-quote-total" id="quoteTotal">400 €</p>
-<p class="g-quote-delay" id="quoteDelay">1 à 2 semaines</p>
-</div>
-<a href="contact.html?besoin=shopify" class="g-pill g-glass g-pill-dark" id="quoteContact"><span>Demander un devis ferme</span><span aria-hidden="true">↗</span></a><p class="g-summary-detail">Devis ferme validé avant démarrage<br>Acompte, puis solde à la livraison<br>100% propriétaire de votre boutique ou de votre site</p>
-<p class="g-cost-note">Estimation indicative, confirmée après échange.</p>
-</aside>
+<section class="g-panel g-quote-grid" id="simulateur" aria-label="Simulateur de tarif" hidden>
+  <fieldset class="g-quote-needs" id="quoteNeeds" tabindex="-1">
+    <legend>Que voulez-vous faire ?</legend>
+    <div class="g-quote-group" role="group" aria-labelledby="quote-existing">
+      <h2 id="quote-existing">J’ai déjà une boutique Shopify</h2>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="sections">
+        <span><strong>Ajouter une section</strong><small>Un ou deux blocs simples, par exemple une FAQ ou un bandeau.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="refonte">
+        <span><strong>Améliorer ma boutique</strong><small>Revoir le design, faciliter l’achat sur mobile ou corriger le thème actuel.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+    </div>
+    <div class="g-quote-group" role="group" aria-labelledby="quote-new">
+      <h2 id="quote-new">J’ai un nouveau projet</h2>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="shopify">
+        <span><strong>Lancer ma boutique Shopify</strong><small>Une boutique prête à vendre, avec vos fiches produits, les paiements et la livraison.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="site">
+        <span><strong>Présenter mon activité ou un lancement</strong><small>Créer un site vitrine ou une page de lancement.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="saas">
+        <span><strong>Créer un outil ou un service en ligne</strong><small>Créer une application avec des comptes, des abonnements ou des fonctions sur mesure.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+    </div>
+    <a href="services.html#questionnaire" class="text-link g-quote-help">J’hésite, aidez-moi à choisir</a>
+  </fieldset>
+  <p class="g-quote-prompt" id="quotePrompt">Votre estimation s’affichera ici après votre choix.</p>
+  <section class="g-summary" id="estimation" aria-labelledby="quoteTitle" hidden>
+    <div class="g-quote-result-top">
+      <p class="g-eyebrow">Votre estimation</p>
+      <a href="#quoteNeeds" class="text-link g-quote-change">Modifier mon choix</a>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <h2 id="quoteTitle"></h2>
+      <p class="g-quote-total" id="quoteTotal"></p>
+      <p class="g-quote-delay" id="quoteDelay"></p>
+    </div>
+    <p id="quoteScope" class="g-quote-scope"></p>
+    <div class="g-included">
+      <h3>Ce que je fais pour vous</h3>
+      <ul id="quoteIncluded"></ul>
+      <details id="quoteDetails" hidden>
+        <summary>Voir les autres éléments inclus</summary>
+        <ul id="quoteIncludedExtra"></ul>
+      </details>
+    </div>
+    <fieldset id="quoteOptions" class="g-quote-options" hidden>
+      <legend>Options payantes</legend>
+      <div></div>
+    </fieldset>
+    <p class="g-cost-note" id="quoteExternal" hidden></p>
+    <a href="contact.html" class="g-pill g-glass g-pill-dark" id="quoteContact"><span>Demander un devis</span><span aria-hidden="true">↗</span></a>
+    <p class="g-cost-note">Estimation indicative, confirmée après échange.</p>
+  </section>
 </section>
 <noscript><p class="g-panel">Ajout de sections Shopify dès 20 €, refonte Shopify dès 150 €, boutique Shopify complète dès 400 € et site sur mesure dès 450 €. Application sur devis. <a href="contact.html">Contactez-moi pour une estimation.</a></p>
 </noscript>
-<section class="pricing-help"><h2>Vous ne savez pas encore quelle prestation choisir ?</h2>
-<p>Le questionnaire vous aide à préciser votre besoin avant de composer votre estimation.</p>
-<a href="services.html#questionnaire" class="g-pill g-glass">Trouver le bon accompagnement <span aria-hidden="true">↗</span></a></section>
 </main>
 <footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Pied de page"><a href="studio.html">Le studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></nav>
 <span>Paris · Projets à distance</span></footer>
 <script src="js/site.js" defer></script>
-<script type="module" src="js/quote.js?v=2"></script>
+<script type="module" src="js/quote.js?v=3"></script>
 </body>
 </html>

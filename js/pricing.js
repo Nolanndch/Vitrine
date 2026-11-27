@@ -45,10 +45,9 @@ export const rates = {
     name: pair('Boutique Shopify complète', 'Complete Shopify store'),
     included: [
       pair('Design de la boutique à partir de vos inspirations', 'Store design based on your inspiration'),
-      pair('Création de vos fiches produits dans Shopify', 'Create your product listings in Shopify'),
-      pair('Ajout de vos photos, prix et variantes', 'Add your photos, prices and variants'),
-      pair('Rangement de vos produits par collection', 'Organise your products into collections'),
+      pair('Création des fiches produits avec vos photos, prix et variantes', 'Create product listings with your photos, prices and variants'),
       pair('Configuration des paiements et des livraisons', 'Set up payments and shipping'),
+      pair('Rangement de vos produits par collection', 'Organise your products into collections'),
       pair('Connexion de votre nom de domaine et mise en ligne', 'Connect your domain and launch the store'),
       pair('Bandeau d’annonce, guide des tailles, filtres et FAQ', 'Announcement banner, size guide, filters and FAQ'),
       pair('Galerie de photos et compte à rebours de lancement', 'Photo gallery and launch countdown'),

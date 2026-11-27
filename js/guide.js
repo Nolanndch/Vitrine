@@ -36,7 +36,7 @@ function renderResult() {
     : rate ? localised(rate.name) : t('Cadrer votre projet', 'Define your project');
   const canEstimate = rate?.base != null && !migration;
   const contact = 'contact.html?' + new URLSearchParams({ besoin: type ?? 'autre', projet: project });
-  const estimate = 'tarifs.html?' + new URLSearchParams({ type, projet: project }) + '#simulateur';
+  const estimate = 'tarifs.html?' + new URLSearchParams({ type, projet: project }) + '#estimation';
   const contactLabel = t('En parler avec Nolann', 'Talk to Nolann');
   const price = canEstimate
     ? `${t('Dès', 'From')} ${formatMoney(rate.base)}`

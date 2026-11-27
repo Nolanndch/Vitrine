@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
   <link rel="preload" href="../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=3">
 
 
 </head>
@@ -40,39 +40,79 @@
     </header>
 <main id="main-content" class="page-wrap"><div class="page-heading"><p class="g-eyebrow">Pricing</p>
 <h1>Plan your project. Estimate your budget.</h1>
-<p class="page-lead">Choose your service and optional extras. Your estimate updates instantly.</p>
+<p class="page-lead">Choose what you want to do to see the price and what’s included.</p>
 </div>
-<section class="g-panel g-quote-grid" id="simulateur" aria-label="Price estimator"><div><label class="g-field" for="projectType">Your project<select id="projectType" class="g-select"><option value="sections">Add sections to Shopify · from €20</option>
-<option value="refonte">Shopify fixes & redesign</option>
-<option value="shopify" selected>Complete Shopify store</option>
-<option value="site">Custom website / Landing page</option>
-<option value="saas">SaaS creation & custom development</option>
-</select>
-</label>
-<div class="g-included"><h2>What I’ll do for you</h2>
-<ul id="quoteIncluded" class="g-included-list" role="list"></ul>
-<p id="quoteScope" class="g-quote-scope"></p>
-</div>
-<div id="quoteOptions"></div>
-<p class="g-cost-note" id="quoteExternal" hidden></p>
-</div>
-<aside class="g-summary" aria-label="Your estimate summary"><p class="g-eyebrow">Your estimate</p>
-<div role="status" aria-live="polite" aria-atomic="true"><p class="g-quote-total" id="quoteTotal">€400</p>
-<p class="g-quote-delay" id="quoteDelay">1 to 2 weeks</p>
-</div>
-<a href="contact.html?besoin=shopify" class="g-pill g-glass g-pill-dark" id="quoteContact"><span>Request a firm quote</span><span aria-hidden="true">↗</span></a><p class="g-summary-detail">Firm quote agreed before work starts<br>Deposit, then balance on delivery<br>You own 100% of your store or website</p>
-<p class="g-cost-note">Indicative estimate, confirmed after a discussion.</p>
-</aside>
+<section class="g-panel g-quote-grid" id="simulateur" aria-label="Price estimator" hidden>
+  <fieldset class="g-quote-needs" id="quoteNeeds" tabindex="-1">
+    <legend>What would you like to do?</legend>
+    <div class="g-quote-group" role="group" aria-labelledby="quote-existing">
+      <h2 id="quote-existing">I already have a Shopify store</h2>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="sections">
+        <span><strong>Add a section</strong><small>One or two simple sections, such as an FAQ or a banner.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="refonte">
+        <span><strong>Improve my store</strong><small>Update the design, make mobile shopping easier or fix the current theme.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+    </div>
+    <div class="g-quote-group" role="group" aria-labelledby="quote-new">
+      <h2 id="quote-new">I’m starting a new project</h2>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="shopify">
+        <span><strong>Launch my Shopify store</strong><small>A store ready to sell, with your product listings, checkout and shipping.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="site">
+        <span><strong>Showcase my business or a launch</strong><small>Build a business website or a launch page.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+      <label class="g-quote-choice">
+        <input type="radio" name="projectType" value="saas">
+        <span><strong>Build an online tool or service</strong><small>Build an app with user accounts, subscriptions or custom features.</small></span>
+        <span class="g-quote-choice-price"></span>
+      </label>
+    </div>
+    <a href="services.html#questionnaire" class="text-link g-quote-help">Help me choose</a>
+  </fieldset>
+  <p class="g-quote-prompt" id="quotePrompt">Your estimate will appear here after you choose.</p>
+  <section class="g-summary" id="estimation" aria-labelledby="quoteTitle" hidden>
+    <div class="g-quote-result-top">
+      <p class="g-eyebrow">Your estimate</p>
+      <a href="#quoteNeeds" class="text-link g-quote-change">Change my choice</a>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <h2 id="quoteTitle"></h2>
+      <p class="g-quote-total" id="quoteTotal"></p>
+      <p class="g-quote-delay" id="quoteDelay"></p>
+    </div>
+    <p id="quoteScope" class="g-quote-scope"></p>
+    <div class="g-included">
+      <h3>What I’ll do for you</h3>
+      <ul id="quoteIncluded"></ul>
+      <details id="quoteDetails" hidden>
+        <summary>See what else is included</summary>
+        <ul id="quoteIncludedExtra"></ul>
+      </details>
+    </div>
+    <fieldset id="quoteOptions" class="g-quote-options" hidden>
+      <legend>Paid extras</legend>
+      <div></div>
+    </fieldset>
+    <p class="g-cost-note" id="quoteExternal" hidden></p>
+    <a href="contact.html" class="g-pill g-glass g-pill-dark" id="quoteContact"><span>Request a quote</span><span aria-hidden="true">↗</span></a>
+    <p class="g-cost-note">Indicative estimate, confirmed after a discussion.</p>
+  </section>
 </section>
 <noscript><p class="g-panel">Shopify sections from €20, Shopify redesign from €150, complete Shopify store from €400 and custom website from €450. Applications are quoted individually. <a href="contact.html">Contact me for an estimate.</a></p>
 </noscript>
-<section class="pricing-help"><h2>Not sure which service to choose yet?</h2>
-<p>The questionnaire helps you clarify your needs before building an estimate.</p>
-<a href="services.html#questionnaire" class="g-pill g-glass">Find the right service <span aria-hidden="true">↗</span></a></section>
 </main>
 <footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Footer"><a href="studio.html">The studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Legal notice</a></nav>
 <span>Paris · Working remotely</span></footer>
 <script src="../js/site.js" defer></script>
-<script type="module" src="../js/quote.js?v=2"></script>
+<script type="module" src="../js/quote.js?v=3"></script>
 </body>
 </html>
