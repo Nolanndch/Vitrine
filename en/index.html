@@ -65,17 +65,43 @@
       <nav class="g-nav g-glass" aria-label="Main navigation"><a href="services.html">Services</a><a href="projets.html">Work</a><a href="tarifs.html">Pricing</a><a class="g-contact" href="contact.html">Contact</a></nav>
       <a href="../index.html" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('takuzo_lang','fr')}catch(e){}" class="g-lang g-glass" aria-label="FR – Version fran&ccedil;aise">FR</a>
     </header>
-<main id="main-content" class="g-home">
-  <div class="g-orbs"><button class="g-orb g-orb-a g-glass" type="button" aria-label="Bounce the large glass bubble"></button><button class="g-orb g-orb-b g-glass" type="button" aria-label="Bounce the glass bubble on the right"></button><button class="g-orb g-orb-c g-glass" type="button" aria-label="Bounce the small glass bubble"></button><button class="g-orb g-orb-d g-glass" type="button" aria-label="Bounce the upper glass bubble"></button></div>
-  <span class="g-status g-glass">Available for new projects</span>
-  <h1>I build Shopify stores and websites.</h1>
-  <p class="g-lead">For brands that want to sell online.<br>One person to work with, from mockup to launch.</p>
-  <div class="g-actions"><a class="g-pill g-glass g-pill-dark" href="projets.html">See my work <span aria-hidden="true">↗</span></a></div>
-  <p class="g-byline">Nolann Duchaussoy · Independent studio</p>
+<main id="main-content" class="room" data-room>
+  <div class="room-intro">
+    <p class="room-kicker">Nolann Duchaussoy · Takuzo</p>
+    <h1>I build Shopify stores and websites.</h1>
+    <p class="room-hint" data-room-hint>Welcome to my room. Click the objects to explore it.</p>
+  </div>
+  <div class="room-stage" data-room-stage aria-hidden="true"><div class="room-tip" data-room-tip hidden></div></div>
+  <nav class="room-keys" aria-label="Objects in the room">
+    <a href="projets.html" data-room-object="laptop">Laptop: my websites</a>
+    <a href="#room-games" data-room-object="console">Console: my games</a>
+    <a href="contact.html" data-room-object="phone">Phone: contact me</a>
+    <a href="studio.html" data-room-object="photo">Photo: about me</a>
+    <a href="services.html" data-room-object="board">Board: services and pricing</a>
+    <button type="button" data-room-object="shutters" hidden>Shutters: open or close</button>
+    <button type="button" data-room-object="lamp" hidden>Lamp: on or off</button>
+    <button type="button" data-room-object="andon" hidden>Lantern: on or off</button>
+    <button type="button" data-room-object="music" hidden>Turntable: music</button>
+  </nav>
+  <section class="room-panel" id="room-sites" data-room-panel="laptop" tabindex="-1" hidden aria-labelledby="room-sites-title">
+    <div class="room-panel-top"><h2 id="room-sites-title">My websites</h2><button type="button" class="room-close" data-room-close aria-label="Close">×</button></div>
+    <ul class="room-projects">
+      <li><a href="projets.html#7venworld"><img src="../images/7venworld-640.webp" width="640" height="324" alt="" loading="lazy"><span><strong translate="no">7venworld</strong><span>Shopify streetwear store</span></span></a></li>
+      <li><a href="projets.html#ambleme"><img src="../images/ambleme-640.webp" width="640" height="400" alt="" loading="lazy"><span><strong translate="no">Ambleme</strong><span>Shopify fashion store</span></span></a></li>
+      <li><a href="projets.html#calciori"><img src="../images/calciori-640.webp" width="640" height="400" alt="" loading="lazy"><span><strong translate="no">Calciori</strong><span>Watch landing page</span></span></a></li>
+      <li><a href="projets.html#influlab"><img src="../images/influlab-640.webp" width="640" height="324" alt="" loading="lazy"><span><strong translate="no">InfluLab IA</strong><span>Web app and AI</span></span></a></li>
+    </ul>
+    <a class="text-link" href="projets.html">See all projects <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="room-panel" id="room-games" data-room-panel="console" tabindex="-1" hidden aria-labelledby="room-games-title">
+    <div class="room-panel-top"><h2 id="room-games-title">My games</h2><button type="button" class="room-close" data-room-close aria-label="Close">×</button></div>
+    <p>My games are coming to this console soon.</p>
+    <ul class="room-slots"><li>Soon</li><li>Soon</li><li>Soon</li></ul>
+  </section>
 </main>
-<aside class="g-clients g-glass" aria-label="Client references"><span>They put their trust in me</span><a href="projets.html#7venworld" translate="no">7venworld</a><a href="projets.html#ambleme" translate="no">Ambleme</a><a href="projets.html#calciori" translate="no">Calciori</a></aside>
 <footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Footer"><a href="studio.html">The studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Legal notice</a></nav>
 <span>Paris · Working remotely</span></footer>
 <script src="../js/site.js" defer></script>
+<script type="module" src="../js/room.js?v=1"></script>
 </body>
 </html>
