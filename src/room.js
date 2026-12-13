@@ -328,13 +328,25 @@ function init(root) {
   box(0.1, 0.03, 0.12, M.black, 1.5, 0.475, -2.8, gaming);
   box(1.05, 0.62, 0.05, M.black, 1.5, 0.82, -2.82, gaming);
   let blink = true;
+  const gameArt = new Image(); gameArt.decoding = 'async';
+  gameArt.src = new URL('../images/grow-a-farm.webp', import.meta.url).href;
   const tv = canvasTexture(320, 192, (c, w, h) => {
     c.fillStyle = '#101423'; c.fillRect(0, 0, w, h);
+    // L'écran de la télé affiche le jeu Roblox dès que l'image est chargée.
+    if (gameArt.complete && gameArt.naturalWidth) {
+      const scale = Math.max(w / gameArt.naturalWidth, h / gameArt.naturalHeight);
+      c.drawImage(gameArt, (w - gameArt.naturalWidth * scale) / 2, 0, gameArt.naturalWidth * scale, gameArt.naturalHeight * scale);
+      c.fillStyle = '#000000aa'; c.fillRect(0, h - 34, w, 34);
+      c.fillStyle = '#fff'; c.font = `700 15px "Space Mono", monospace`; c.textAlign = 'center';
+      c.fillText(blink ? '▶ PRESS START' : 'GROW A FARM', w / 2, h - 12);
+      return;
+    }
     for (let i = 0; i < 40; i++) { c.fillStyle = i % 3 ? '#ffffff55' : '#ffd36e88'; c.fillRect((i * 83) % w, (i * 47) % (h - 60), 2, 2); }
     c.fillStyle = '#c8553d'; c.fillRect(w / 2 - 18, 52, 36, 36);
     c.fillStyle = '#f4efe6'; c.font = `700 26px "Space Mono", monospace`; c.textAlign = 'center'; c.fillText('TAKUZO', w / 2, 122);
     if (blink) { c.font = `400 13px "Space Mono", monospace`; c.fillText('▶ PRESS START', w / 2, 158); }
   });
+  gameArt.addEventListener('load', () => tv.redraw(), { once: true });
   const tvScreen = new Mesh(new PlaneGeometry(0.97, 0.54), new MeshBasicMaterial({ map: tv.texture, toneMapped: false }));
   tvScreen.position.set(1.5, 0.82, -2.793); gaming.add(tvScreen);
   const consoleBody = group(0.98, 0.46, -2.62, gaming);

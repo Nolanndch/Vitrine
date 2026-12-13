@@ -245,4 +245,4 @@ T = {
     'ou décrivez simplement votre objectif. Nous préciserons ensemble les fonctionnalités utiles, la solution et le périmètre avant tout engagement.': 'or simply describe your goal. Together we’ll define the useful features, the solution and the scope before any commitment.',
     'simulateur de tarifs': 'pricing simulator',
 }
-KEEP = {'Grow a farm · Roblox', 'Le Potager', '#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}
+KEEP = {'Grow a Farm', 'Roblox', '#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}
