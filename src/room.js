@@ -4,33 +4,40 @@ import {
   WebGLRenderer, Scene, OrthographicCamera, Vector2, Vector3, Raycaster, Group, Mesh, Points, Color,
   BoxGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, PlaneGeometry, ConeGeometry, IcosahedronGeometry, TorusGeometry, BufferGeometry, Float32BufferAttribute,
   MeshStandardMaterial, MeshToonMaterial, MeshBasicMaterial, PointsMaterial, CanvasTexture, SRGBColorSpace, RepeatWrapping,
-  HemisphereLight, DirectionalLight, PointLight, SpotLight, ACESFilmicToneMapping, PCFSoftShadowMap, DoubleSide, MathUtils,
+  HemisphereLight, DirectionalLight, PointLight, SpotLight, ACESFilmicToneMapping, PCFShadowMap, DoubleSide, MathUtils,
+  PMREMGenerator, NoColorSpace, WebGLRenderTarget, HalfFloatType,
 } from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 // Directions artistiques : ?da=night | sunset | pop (base par défaut).
 const THEMES = {
   base: {
-    wall: '#f3efe8', skirting: '#d9d2c6', floor: ['#e6d6bd', '#e1cfb3', '#e9dbc4', '#cdb898'], rug: '#e2ddd4',
+    wall: '#ebe4d9', skirting: '#d6cdbf', floor: ['#cfae84', '#c6a379', '#d6b78f', '#94724c'], rug: '#ddd5c6',
     sky: ['#9fc8ec', '#f3e6d6', '#8fa2c0'], hemi: ['#ffffff', '#d9cdbd'], fill: '#fff6ec', sun: '#fff1dc',
-    sunPower: 1, ambient: 1, exposure: 1.15, bg: '',
+    sunPower: 1.35, ambient: 0.62, exposure: 1.05, bg: ['#ffffff', '#f3efe8', '#e9e3d9'],
   },
   night: {
     wall: '#2e2f52', skirting: '#1f2038', floor: ['#3b3452', '#372f4c', '#40395a', '#2a2440'], rug: '#5b3a6e',
     sky: ['#070a24', '#3b1f5c', '#1a1f45'], hemi: ['#8a8cff', '#2a1f3d'], fill: '#b39cff', sun: '#7aa0ff',
     sunPower: 0.25, ambient: 0.55, exposure: 1.05, neon: true,
-    bg: 'radial-gradient(120% 90% at 60% 55%,#2a2350 0%,#15132b 60%,#0b0a18 100%)',
+    bg: ['#2a2350', '#15132b', '#0b0a18'],
   },
   sunset: {
     wall: '#f0c3a2', skirting: '#d9a382', floor: ['#c98e5e', '#c4885a', '#cf9566', '#a8714a'], rug: '#e9b98c',
     sky: ['#ff8a6b', '#ffd2a1', '#a8648c'], hemi: ['#ffd9c2', '#b07a6a'], fill: '#ffb38a', sun: '#ff9248',
     sunPower: 1.15, ambient: 0.9, exposure: 1.1,
-    bg: 'radial-gradient(120% 90% at 60% 55%,#ffe3cc 0%,#f4b99a 60%,#d98f7f 100%)',
+    bg: ['#ffe3cc', '#f4b99a', '#d98f7f'],
   },
   pop: {
     wall: '#8fd0f5', skirting: '#ffffff', floor: ['#ffcf56', '#ffc93c', '#ffd66e', '#e0a92c'], rug: '#ff5d73',
     sky: ['#3fb8ff', '#d6f3ff', '#6f8dff'], hemi: ['#ffffff', '#ffe2a8'], fill: '#ffffff', sun: '#ffffff',
     sunPower: 0.9, ambient: 1.1, exposure: 1.05, toon: true,
-    bg: 'radial-gradient(120% 90% at 60% 55%,#fff7e0 0%,#ffe9a8 60%,#ffd56b 100%)',
+    bg: ['#fff7e0', '#ffe9a8', '#ffd56b'],
   },
 };
 const DA = THEMES[new URLSearchParams(location.search).get('da')] ?? THEMES.base;
@@ -63,13 +70,18 @@ function init(root) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.75 : 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // mise à jour une fois par image, pas à chaque passe
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = DA.exposure;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   stage.prepend(renderer.domElement);
 
   const scene = new Scene();
+  // Reflets doux d'une pièce studio : donne vie au métal, au vernis et au verre.
+  const pmrem = new PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.2;
+  pmrem.dispose();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
   // fx / fy : position du point visé à l'écran (0 = centre, 0.3 = 65 % vers la droite / le bas).
   // dir : direction caméra → cible (vue isométrique par défaut, vue de face pour montrer un objet).
@@ -84,18 +96,59 @@ function init(root) {
   const mat = (color, extra = {}) => DA.toon
     ? new MeshToonMaterial({ color, ...Object.fromEntries(Object.entries(extra).filter(([key]) => TOON_KEYS.includes(key))) })
     : new MeshStandardMaterial({ color, roughness: 0.82, metalness: 0, ...extra });
+  // Textures procédurales : une carte de couleur et une carte de relief tirées du même dessin.
+  function texturePair(size, draw, repeat = [1, 1]) {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
+    draw(canvas.getContext('2d'), size, seeded(size));
+    const make = space => {
+      const t = new CanvasTexture(canvas); t.colorSpace = space; t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 8; return t;
+    };
+    return { map: make(SRGBColorSpace), bump: make(NoColorSpace) };
+  }
+  function seeded(seed) { let x = seed * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+  const wood = (base, dark, light) => texturePair(512, (c, n, rnd) => {
+    c.fillStyle = base; c.fillRect(0, 0, n, n);
+    for (let i = 0; i < 90; i++) {
+      const y = rnd() * n, amp = 2 + rnd() * 6, freq = 0.004 + rnd() * 0.01, phase = rnd() * 9;
+      c.strokeStyle = rnd() > 0.35 ? dark : light; c.globalAlpha = 0.08 + rnd() * 0.22; c.lineWidth = 0.6 + rnd() * 2.2;
+      c.beginPath(); for (let x = 0; x <= n; x += 8) c.lineTo(x, y + Math.sin(x * freq + phase) * amp); c.stroke();
+    }
+    c.globalAlpha = 1;
+  });
+  const fabric = (base, thread, step = 4) => texturePair(256, (c, n, rnd) => {
+    c.fillStyle = base; c.fillRect(0, 0, n, n);
+    c.fillStyle = thread;
+    for (let y = 0; y < n; y += step) for (let x = (y / step) % 2 ? 0 : step / 2; x < n; x += step) { c.globalAlpha = 0.18 + rnd() * 0.2; c.fillRect(x, y, step / 2, step / 2); }
+    c.globalAlpha = 1;
+  }, [6, 6]);
+  const plaster = texturePair(512, (c, n, rnd) => {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, n, n);
+    for (let i = 0; i < 9000; i++) { c.fillStyle = rnd() > 0.5 ? '#00000008' : '#ffffff'; const r = 1 + rnd() * 3; c.fillRect(rnd() * n, rnd() * n, r, r); }
+  }, [3, 2]);
+  const oakTex = wood('#d2b089', '#9b7450', '#e8cba6'), walnutTex = wood('#6b4a33', '#3d2819', '#8a6347');
+  const linenTex = fabric('#f2efe9', '#d8d1c4'), indigoTex = fabric('#46557a', '#2f3b58', 3), rugTex = fabric('#ffffff', '#cfc6b8', 6);
+  const textured = (color, tex, roughness, bumpScale = 1.2, extra = {}) => mat(color, { map: tex.map, bumpMap: tex.bump, bumpScale, roughness, ...extra });
   const M = {
-    wall: mat(DA.wall), skirting: mat(DA.skirting), oak: mat('#cfae85', { roughness: 0.7 }), walnut: mat('#6b4a33', { roughness: 0.6 }),
-    black: mat('#1d1d1f', { roughness: 0.5 }), white: mat('#f7f6f3'), alu: mat('#c9ccd0', { roughness: 0.32, metalness: 0.65 }),
-    linen: mat('#f2efe9'), indigo: mat('#46557a'), cork: mat('#c79a68'), green: mat('#6f8f5a', { flatShading: true }),
+    wall: textured(DA.wall, plaster, 0.92, 1.5), skirting: mat(DA.skirting, { roughness: 0.5 }),
+    oak: textured('#ffffff', oakTex, 0.5, 0.8), walnut: textured('#ffffff', walnutTex, 0.42, 0.8),
+    black: mat('#1d1d1f', { roughness: 0.42 }), white: mat('#f7f6f3', { roughness: 0.55 }), alu: mat('#c9ccd0', { roughness: 0.22, metalness: 0.85 }),
+    linen: textured('#ffffff', linenTex, 0.95, 2), indigo: textured('#ffffff', indigoTex, 0.95, 2), cork: mat('#c79a68'), green: mat('#6f8f5a', { flatShading: true }),
     pot: mat('#3d4655'), glass: new MeshStandardMaterial({ color: '#dfeefa', transparent: true, opacity: 0.12, roughness: 0.05 }),
   };
 
   function add(mesh, parent = scene, { cast = true, receive = true } = {}) {
     mesh.castShadow = cast; mesh.receiveShadow = receive; parent.add(mesh); return mesh;
   }
+  // Arêtes légèrement arrondies : elles accrochent la lumière comme un vrai meuble.
+  const boxCache = new Map();
+  function boxGeometry(w, h, d) {
+    const r = Math.min(0.014, Math.min(w, h, d) * 0.28), key = `${w}|${h}|${d}`;
+    if (r < 0.003) return new BoxGeometry(w, h, d);
+    if (!boxCache.has(key)) boxCache.set(key, new RoundedBoxGeometry(w, h, d, 2, r));
+    return boxCache.get(key);
+  }
   function box(w, h, d, material, x, y, z, parent, opts) {
-    const mesh = new Mesh(new BoxGeometry(w, h, d), material); mesh.position.set(x, y, z); return add(mesh, parent, opts);
+    const mesh = new Mesh(boxGeometry(w, h, d), material); mesh.position.set(x, y, z); return add(mesh, parent, opts);
   }
   function cyl(rTop, rBottom, h, material, x, y, z, parent, segments = 28, opts) {
     const mesh = new Mesh(new CylinderGeometry(rTop, rBottom, h, segments), material); mesh.position.set(x, y, z); return add(mesh, parent, opts);
@@ -112,16 +165,26 @@ function init(root) {
   const FONT = '"Manrope", Arial, sans-serif';
 
   // ---------- Coque de la pièce ----------
-  const floorTex = canvasTexture(512, 512, (c, w, h) => {
-    c.fillStyle = DA.floor[0]; c.fillRect(0, 0, w, h);
+  // Parquet : lames de teintes variées, veinage, joints creusés (relief).
+  const floorTex = texturePair(1024, (c, n, rnd) => {
+    const row = n / 8;
     for (let i = 0; i < 8; i++) {
-      c.fillStyle = i % 2 ? DA.floor[1] : DA.floor[2]; c.fillRect(0, i * 64, w, 64);
-      c.fillStyle = DA.floor[3]; c.fillRect(0, i * 64, w, 2);
-      c.fillRect(((i * 197) % 400) + 40, i * 64, 2, 64);
+      let x = -rnd() * 300;
+      while (x < n) {
+        const len = 260 + rnd() * 300;
+        c.fillStyle = [DA.floor[0], DA.floor[1], DA.floor[2]][Math.floor(rnd() * 3)]; c.fillRect(x, i * row, len, row);
+        for (let k = 0; k < 14; k++) {
+          const y = i * row + rnd() * row, a = 1 + rnd() * 3, f = 0.01 + rnd() * 0.02, ph = rnd() * 9;
+          c.strokeStyle = DA.floor[3]; c.globalAlpha = 0.1 + rnd() * 0.25; c.lineWidth = 0.5 + rnd() * 1.5;
+          c.beginPath(); for (let px = x; px <= x + len; px += 10) c.lineTo(px, y + Math.sin(px * f + ph) * a); c.stroke();
+        }
+        c.globalAlpha = 1; c.fillStyle = '#00000055'; c.fillRect(x, i * row, 2, row);
+        x += len;
+      }
+      c.fillStyle = '#00000066'; c.fillRect(0, i * row, n, 2);
     }
-  }).texture;
-  floorTex.wrapS = floorTex.wrapT = RepeatWrapping; floorTex.repeat.set(2, 2);
-  box(6.4, 0.2, 6.4, mat('#ffffff', { map: floorTex, roughness: 0.65 }), 0, -0.1, 0);
+  }, [1.6, 1.6]);
+  box(6.4, 0.2, 6.4, mat('#ffffff', { map: floorTex.map, bumpMap: floorTex.bump, bumpScale: 1.5, roughness: 0.5 }), 0, -0.1, 0);
   box(6.4, 3.2, 0.2, M.wall, 0, 1.6, -3.1);
   // Mur gauche découpé autour de la fenêtre (z ∈ [-0.9, 0.5], y ∈ [1.1, 2.3]).
   box(0.2, 1.1, 6.4, M.wall, -3.1, 0.55, 0);
@@ -456,14 +519,14 @@ function init(root) {
     return bulb;
   });
   // Zone de clic plus large que le fil : invisible mais détectée par le rayon.
-  add(new Mesh(new TubeGeometry(garlandCurve, 120, 0.09, 6), new MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })), garland, { cast: false, receive: false });
+  const garlandHit = add(new Mesh(new TubeGeometry(garlandCurve, 120, 0.09, 6), new MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })), garland, { cast: false, receive: false });
   interactive('garland', garland, new Vector3(-1.2, 2.6, -2.9));
   const bulbMaterials = bulbs.map(bulb => bulb.material);
   const garlandLights = [[-2.6, 2.45, -0.6], [0.6, 2.45, -2.6]].map(([x, y, z]) => {
     const light = new PointLight('#ffc98a', 0, 4, 1.8); light.position.set(x, y, z); scene.add(light); return light;
   });
 
-  add(new Mesh(new CylinderGeometry(1.05, 1.05, 0.012, 48), mat(DA.rug)), scene, { cast: false }).position.set(-0.75, 0.006, 0.2);
+  add(new Mesh(new CylinderGeometry(1.05, 1.05, 0.012, 48), textured(DA.rug, rugTex, 1, 3)), scene, { cast: false }).position.set(-0.75, 0.006, 0.2);
   // Ambiance nuit : rubans LED néon en haut des murs.
   if (DA.neon) {
     for (const [color, w, d, x, z, lx, lz] of [['#ff2a6d', 6, 0.04, 0, -2.97, 0.8, -2.5], ['#05d9e8', 0.04, 6, -2.97, 0, -2.5, 0.8]]) {
@@ -512,6 +575,44 @@ function init(root) {
   const cork = add(new Mesh(new PlaneGeometry(0.92, 0.62), mat('#ffffff', { map: corkboard.texture })), board, { cast: false }); cork.position.z = 0.016;
   interactive('board', board, new Vector3(-2.9, 1.6, 1.75));
 
+  // ---------- Détails du quotidien ----------
+  const ceramic = mat('#f4f1ea', { roughness: 0.25 });
+  // Tasse de café.
+  const mug = group(-1.92, 0.775, -2.32);
+  cyl(0.042, 0.038, 0.095, ceramic, 0, 0.0475, 0, mug, 24);
+  cyl(0.036, 0.036, 0.004, mat('#3b2416', { roughness: 0.15 }), 0, 0.085, 0, mug, 20, { cast: false });
+  const handle = add(new Mesh(new TorusGeometry(0.026, 0.007, 8, 16, Math.PI), ceramic), mug); handle.position.set(0.042, 0.05, 0); handle.rotation.z = -Math.PI / 2;
+  // Carnet, stylo, souris.
+  const notebook = group(-0.82, 0.775, -2.34); notebook.rotation.y = 0.25;
+  box(0.19, 0.014, 0.26, mat('#2f3b58', { roughness: 0.7 }), 0, 0.007, 0, notebook);
+  box(0.18, 0.004, 0.25, mat('#f6f1e4'), 0.004, 0.012, 0, notebook, { cast: false });
+  const pen = cyl(0.005, 0.005, 0.15, mat('#c8553d', { roughness: 0.3 }), 0.06, 0.02, 0, notebook, 8); pen.rotation.x = Math.PI / 2;
+  const mouse = box(0.06, 0.022, 0.1, mat('#e9e7e3', { roughness: 0.35 }), -0.7, 0.786, -2.55); mouse.rotation.y = 0.2;
+  // Casque audio posé sur le bureau.
+  const headset = group(-1.5, 0.775, -2.78); headset.rotation.y = 0.4;
+  const band = add(new Mesh(new TorusGeometry(0.085, 0.011, 8, 28, Math.PI), M.black), headset); band.position.y = 0.06;
+  for (const side of [-1, 1]) { const cup = cyl(0.04, 0.04, 0.03, mat('#2a2a2c', { roughness: 0.5 }), side * 0.085, 0.045, 0, headset, 20); cup.rotation.z = Math.PI / 2; }
+  // Pile de livres et coussin au sol.
+  const books = group(0.45, 0, 1.95); books.rotation.y = 0.35;
+  [['#c8553d', 0.24, 0.17], ['#efe6d2', 0.22, 0.16], ['#2f3b58', 0.25, 0.18], ['#6f8f5a', 0.2, 0.15]].reduce((y, [color, w, d], i) => {
+    const book = box(w, 0.035, d, mat(color, { roughness: 0.75 }), (i % 2) * 0.012, y + 0.0175, 0, books); book.rotation.y = (i - 1.5) * 0.12;
+    return y + 0.035;
+  }, 0);
+  const cushion = box(0.52, 0.09, 0.52, textured('#ffffff', fabric('#a9503b', '#7f3526', 4), 1, 2), -0.35, 0.05, 0.75); cushion.rotation.y = 0.3;
+  // Grande plante dans l'angle.
+  const plant = group(-2.6, 0, 2.75);
+  cyl(0.17, 0.13, 0.42, mat('#d8d2c6', { roughness: 0.6 }), 0, 0.21, 0, plant, 28);
+  cyl(0.155, 0.155, 0.01, mat('#3a2a1f'), 0, 0.41, 0, plant, 24, { cast: false });
+  const leafMat = mat('#4f7a3a', { roughness: 0.45, side: DoubleSide });
+  const plantRnd = seeded(7);
+  for (let i = 0; i < 11; i++) {
+    const a = (i / 11) * Math.PI * 2 + plantRnd(), h = 0.6 + plantRnd() * 0.55, lean = 0.25 + plantRnd() * 0.3;
+    const stem = group(0, 0.4, 0, plant); stem.rotation.set(Math.cos(a) * lean, 0, Math.sin(a) * lean);
+    cyl(0.006, 0.009, h, mat('#5d7d3e'), 0, h / 2, 0, stem, 6);
+    const leaf = add(new Mesh(new SphereGeometry(1, 16, 8), leafMat), stem);
+    leaf.scale.set(0.15, 0.012, 0.1); leaf.position.y = h; leaf.rotation.set(0.5 + plantRnd() * 0.4, a, 0);
+  }
+
   // Poussière dans le rayon de soleil.
   const dustCount = coarse ? 70 : 140;
   const dustSeed = Array.from({ length: dustCount }, () => [Math.random(), Math.random(), Math.random(), Math.random() * Math.PI * 2]);
@@ -538,6 +639,24 @@ function init(root) {
     music: false,
     shake: 0,
   };
+  // Occlusion ambiante (ombres de contact) : grand écran uniquement, pour préserver les mobiles.
+  let composer = null, gtao = null;
+  if (!coarse && !DA.toon) {
+    // Cible multi-échantillonnée : garde l'anticrénelage malgré le post-traitement ; fond transparent (dégradé CSS derrière).
+    composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
+    composer.addPass(new RenderPass(scene, camera));
+    gtao = new GTAOPass(scene, camera, 1, 1);
+    gtao.updateGtaoMaterial({ radius: 0.55, distanceExponent: 1.6, thickness: 1.2, scale: 1.4, samples: 16 });
+    gtao.blendIntensity = 1;
+    // Les objets « fantômes » (plafond pour l'ombre, zones de clic, notes) ne doivent pas assombrir la scène.
+    const ghosts = [ceiling, wallShade, garlandHit, ...notes];
+    const override = gtao._overrideVisibility;
+    gtao._overrideVisibility = function () {
+      override.call(this);
+      ghosts.forEach(object => { if (object.visible) { object.visible = false; this._visibilityCache.push(object); } });
+    };
+    composer.addPass(gtao); composer.addPass(new OutputPass());
+  }
   const music = createMusic();
   const music_key = keys.get('music');
   const syncKeys = () => {
@@ -559,6 +678,7 @@ function init(root) {
     const { width, height } = stage.getBoundingClientRect();
     if (!width || !height) return;
     renderer.setSize(width, height, false);
+    composer?.setPixelRatio(renderer.getPixelRatio()); composer?.setSize(width, height);
     const aspect = width / height;
     // La pièce doit tenir entière, en largeur sur mobile comme en hauteur sur grand écran.
     wide = aspect > 1.15;
@@ -784,7 +904,14 @@ function init(root) {
     camera.left = cx - dx; camera.right = cx + dx; camera.top = cy + dy; camera.bottom = cy - dy;
     camera.updateProjectionMatrix();
 
-    renderer.render(scene, camera);
+    renderer.shadowMap.needsUpdate = true;
+    if (composer) {
+      // La projection change à chaque image (zoom, cadrage) : l'AO doit la suivre.
+      gtao.gtaoMaterial.uniforms.cameraProjectionMatrix.value.copy(camera.projectionMatrix);
+      gtao.gtaoMaterial.uniforms.cameraProjectionMatrixInverse.value.copy(camera.projectionMatrixInverse);
+      gtao.pdMaterial.uniforms.cameraProjectionMatrixInverse.value.copy(camera.projectionMatrixInverse);
+      composer.render();
+    } else renderer.render(scene, camera);
   }
 
   // Pause hors écran pour épargner batterie et processeur.
@@ -796,7 +923,7 @@ function init(root) {
     event.preventDefault(); running = false; cancelAnimationFrame(frame); root.classList.remove('is-ready');
   });
 
-  if (DA.bg) root.style.background = DA.bg;
+  root.style.background = `radial-gradient(120% 90% at 60% 55%,${DA.bg[0]} 0%,${DA.bg[1]} 60%,${DA.bg[2]} 100%)`;
   root.dataset.da = Object.keys(THEMES).find(key => THEMES[key] === DA);
   root.classList.add('is-ready');
   syncKeys();
