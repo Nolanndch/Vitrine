@@ -196,6 +196,7 @@ T = {
     'Marque streetwear parisienne qui vend par drops éphémères.': 'Parisian streetwear brand selling through limited drops.',
     'Mise en ligne incluse': 'Publishing included',
     'Paiements et livraison configurés': 'Payments and shipping set up',
+    'Voir mes projets': 'See my work',
     'Mon SaaS d’analyse pour créateurs TikTok, YouTube, Instagram et Twitch.': 'My analytics SaaS for TikTok, YouTube, Instagram and Twitch creators.',
     'Next.js, analyse CSV, rapport IA, scripts vidéo, abonnements Stripe, site bilingue.': 'Next.js, CSV analysis, AI report, video scripts, Stripe subscriptions, bilingual site.',
     'Plus de ventes avec la boutique que vous avez déjà.': 'More sales from the store you already have.',

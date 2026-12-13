@@ -277,9 +277,13 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .services-page .g-orb-d{width:clamp(23px,4vw,43px);right:23%;top:51px}
 #takuzo-glass .services-heading{padding:9px 0 25px}
 #takuzo-glass .services-heading h1{margin:10px 0 16px}
-#takuzo-glass .service-nav,#takuzo-glass .service-index{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
-#takuzo-glass .service-index{gap:8px}
-#takuzo-glass .service-index .g-pill,#takuzo-glass .service-family .g-pill{min-height:44px;padding:10px 15px;gap:8px}
+#takuzo-glass .service-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#takuzo-glass .service-family .g-pill{min-height:44px;padding:10px 15px;gap:8px}
+#takuzo-glass .service-offer{position:relative;transition:background .15s}
+#takuzo-glass .service-offer:hover{background:#f7f7f7}
+#takuzo-glass .service-offer-link:after{content:"";position:absolute;inset:0;border-radius:inherit}
+#takuzo-glass .service-offer-link:focus-visible{outline:none}
+#takuzo-glass .service-offer:has(.service-offer-link:focus-visible){outline:2px solid #444;outline-offset:-2px}
 #takuzo-glass .service-family{padding:56px 0;border-top:1px solid #e5e5e5}
 #takuzo-glass .service-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:center;gap:30px}
 #takuzo-glass .service-intro-copy{display:grid;justify-items:start;gap:10px;color:#555;font-size:15px;line-height:1.6;max-width:61ch}
@@ -292,7 +296,7 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .service-project-caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:10px 13px;border-top:1px solid #e8e8e8;color:#555;font-size:12px}
 #takuzo-glass .service-project-caption strong{color:#222}
 #takuzo-glass .service-project-caption span:last-child{margin-left:auto;color:#333}
-#takuzo-glass .service-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid #e2e2e2;border-radius:19px;background:#fff}
+#takuzo-glass .service-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;overflow:hidden;border:1px solid #e2e2e2;border-radius:19px;background:#fff}
 #takuzo-glass .service-offer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 22px 20px;color:#555;font-size:15px;line-height:1.6}
 #takuzo-glass .service-offer+.service-offer{border-left:1px solid #e5e5e5}
 #takuzo-glass .service-offer:target{background:#f5f5f5;border-radius:18px}
@@ -304,7 +308,6 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .service-reassurance{margin:8px 0 0;padding:20px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;font-size:15px;line-height:1.6;color:#555;text-align:center}
 #takuzo-glass .service-reassurance strong{color:#222}
 #takuzo-glass .service-price{font-size:21px;font-weight:700;letter-spacing:-.45px;color:#222}
-#takuzo-glass .service-offer>.g-pill{margin-top:auto}
 #takuzo-glass .method-section{margin:80px 0}
 #takuzo-glass .method-section>h2{font-size:29px;font-weight:500;letter-spacing:-.8px;margin-bottom:25px}
 #takuzo-glass .method-section ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -416,7 +419,6 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .service-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px;padding:14px}
  #takuzo-glass .service-offer .service-price{font-size:17px;white-space:nowrap}
  #takuzo-glass .service-offer>:is(p:not(.service-price),ul,a){grid-column:1/-1}
- #takuzo-glass .service-offer>.g-pill{justify-self:start}
  #takuzo-glass .service-offer+.service-offer{border-left:0;border-top:1px solid #e5e5e5}
  #takuzo-glass .services-page .g-orb-d{right:27%;top:36px}
  #takuzo-glass .services-page .g-orb-c{left:-37px}
@@ -457,7 +459,6 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .g-panel{padding:23px 20px;border-radius:25px}
  #takuzo-glass .services-heading{padding-bottom:13px}
  #takuzo-glass .service-nav{gap:0 8px}
- #takuzo-glass .service-index .g-pill{padding-inline:10px}
  #takuzo-glass .g-project-bottom h2{font-size:25px}
  #takuzo-glass .g-summary{padding:22px}
  #takuzo-glass .g-select,#takuzo-glass #contactForm :is(input,select,textarea){font-size:16px}
