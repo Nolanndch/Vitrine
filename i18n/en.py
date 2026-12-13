@@ -422,6 +422,7 @@ T.update(GLASS_T)
 KEEP.update(GLASS_KEEP)
 
 JS = [
+    ('data-copied="Copié"', 'data-copied="Copied"'),
 ("'3 jours à 1 semaine'", "'3 days to 1 week'"),
 ("'1 à 2 semaines'", "'1 to 2 weeks'"),
 ('"1 à 2 semaines"', '"1 to 2 weeks"'),

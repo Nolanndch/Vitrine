@@ -110,7 +110,6 @@
 #takuzo-glass .g-controls{display:flex;align-items:center;gap:8px;font-size:10px;color:#777;white-space:nowrap}
 #takuzo-glass .g-round{height:34px;width:34px;border-radius:50%;padding:0;border:1px solid #e1e1e1;background:#fff;color:#333;font-size:16px}
 #takuzo-glass .g-round:hover{background:#eee}
-#takuzo-glass .g-project-note{font-size:12px;color:#666;line-height:1.7;margin:12px 0!important}
 #takuzo-glass .g-features{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
 #takuzo-glass .g-feature{padding:7px 11px;background:#f3f3f3;border:1px solid #e6e6e6;border-radius:30px;font-size:10px;color:#555}
 #takuzo-glass .g-feature[aria-pressed=true]{background:#292929;border-color:#292929;color:#fff}
@@ -253,58 +252,22 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .g-selector{position:sticky;top:25px}
 #takuzo-glass .g-choice small{font-size:11px;line-height:1.5}
 #takuzo-glass .g-project-choice .g-thumb{width:38px;height:38px}
-#takuzo-glass .project-case{scroll-margin-top:25px;min-width:0;margin-bottom:42px}
+#takuzo-glass .project-case{scroll-margin-top:25px;min-width:0;margin-bottom:64px}
+#takuzo-glass .project-facts{display:grid;gap:8px;margin:18px 0 22px;font-size:15px;line-height:1.6;color:#555;max-width:78ch}
+#takuzo-glass .project-facts div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}
+#takuzo-glass .project-facts dt{font-weight:600;color:#222}
+#takuzo-glass .project-facts dd{margin:0}
+@media(max-width:520px){#takuzo-glass .project-facts div{grid-template-columns:1fr;gap:0}}
 #takuzo-glass .project-case:last-child{margin-bottom:0}
 #takuzo-glass [data-gallery]:not(.is-enhanced){grid-template-columns:1fr}
 #takuzo-glass .g-project-bottom h2{font-size:30px;margin-bottom:0}
 #takuzo-glass .g-preview-image{height:auto;max-height:none}
-#takuzo-glass .g-project-note{font-size:14px;line-height:1.85;margin:18px 0!important;max-width:78ch}
-#takuzo-glass .project-features{margin:20px 0}
-#takuzo-glass .project-features h3{font-size:13px;font-weight:600;margin-bottom:10px}
 #takuzo-glass details{border-top:1px solid #e2e2e2;padding:15px 0}
 #takuzo-glass summary{font-size:13px;line-height:1.6;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:25px}
 #takuzo-glass summary::-webkit-details-marker{display:none}
 #takuzo-glass summary:after{content:'+';flex:none;font-size:18px;font-weight:400;color:#888}
 #takuzo-glass details[open]>summary:after{content:'−'}
 #takuzo-glass details p{font-size:13px;color:#666;line-height:1.8;padding:12px 20px 2px 0}
-#takuzo-glass .project-spec{font-size:11px;color:#777;margin:20px 0}
-#takuzo-glass .project-spec dl{display:flex;flex-wrap:wrap;gap:15px 35px;margin:0}
-#takuzo-glass .project-spec dl div{display:flex;gap:7px}
-#takuzo-glass .project-spec dd{margin:0}
-#takuzo-glass .guide{padding:32px 36px;margin-bottom:32px}
-#takuzo-glass .guide-top{display:flex;gap:10px 20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:13px}
-#takuzo-glass .guide-top h2{margin:0}
-#takuzo-glass .guide-count{font-size:12px;color:#595959;white-space:nowrap}
-#takuzo-glass .guide progress{display:block;width:100%;height:4px;margin:0 0 22px;border:0;border-radius:4px;background:#e6e6e6;accent-color:#333}
-#takuzo-glass .guide progress::-webkit-progress-bar{border-radius:4px;background:#e6e6e6}
-#takuzo-glass .guide progress::-webkit-progress-value{border-radius:4px;background:#333;transition:width .2s ease-out}
-#takuzo-glass .guide progress::-moz-progress-bar{border-radius:4px;background:#333}
-#takuzo-glass .guide-intro{font-size:14px;color:#595959;line-height:1.7;max-width:64ch;margin:0 0 22px}
-#takuzo-glass .guide fieldset{min-width:0;padding:0;border:0;margin:0}
-#takuzo-glass .guide legend{font-size:19px;font-weight:600;line-height:1.5;margin-bottom:16px}
-#takuzo-glass .guide-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#takuzo-glass .guide-answer{display:flex;align-items:flex-start;gap:13px;padding:18px;border-radius:19px;background:#fafafa;border:1px solid #dedede;min-height:92px;cursor:pointer;transition:border-color .15s,background .15s}
-#takuzo-glass .guide-answer:hover{border-color:#888;background:#f4f4f4}
-#takuzo-glass .guide-answer:has(input:checked){border-color:#333;background:#f1f1f1;box-shadow:inset 0 1px 0 #fff,0 4px 10px #00000005}
-#takuzo-glass .guide-answer:has(input:focus-visible){outline:2px solid #444;outline-offset:2px}
-#takuzo-glass .guide-answer input{margin-top:4px;width:16px;height:16px;accent-color:#222;flex:none}
-#takuzo-glass .guide-answer strong{display:block;font-size:14px;font-weight:600}
-#takuzo-glass .guide-answer small{display:block;font-size:13px;line-height:1.55;color:#595959;margin-top:5px}
-#takuzo-glass .guide-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
-#takuzo-glass .guide-actions button:disabled{opacity:.6;cursor:default}
-#takuzo-glass .guide-result h3{font-size:26px;font-weight:600;letter-spacing:-.6px;line-height:1.35;margin-bottom:10px}
-#takuzo-glass .guide-result p{font-size:14px;color:#595959;line-height:1.65;max-width:70ch}
-#takuzo-glass .guide-result-summary{display:flex;flex-wrap:wrap;gap:12px 32px;margin:18px 0}
-#takuzo-glass .guide-result strong{display:block;font-size:13px;font-weight:700;color:#333;margin-bottom:3px}
-#takuzo-glass .guide-result .result-preparation{padding:16px 18px;background:#f3f3f3;border-radius:17px}
-#takuzo-glass .guide-result .guide-price{color:#333;font-weight:600;margin-top:16px}
-@media(prefers-reduced-motion:no-preference){
- #takuzo-glass .guide fieldset,#takuzo-glass .guide-result{animation:guide-appear .2s ease-out}
- @keyframes guide-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-}
-@media(prefers-reduced-motion:reduce){
- #takuzo-glass .guide-answer,#takuzo-glass .guide progress::-webkit-progress-value{transition:none}
-}
 #takuzo-glass.services-background,#takuzo-glass.services-background .g-scene{background:#fff}
 #takuzo-glass .services-page{position:relative;isolation:isolate}
 #takuzo-glass .services-page .g-orbs{z-index:-1;overflow:hidden}
@@ -314,12 +277,17 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .services-page .g-orb-d{width:clamp(23px,4vw,43px);right:23%;top:51px}
 #takuzo-glass .services-heading{padding:9px 0 25px}
 #takuzo-glass .services-heading h1{margin:10px 0 16px}
-#takuzo-glass .service-nav,#takuzo-glass .service-index{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
-#takuzo-glass .service-index{gap:8px}
-#takuzo-glass .service-index .g-pill,#takuzo-glass .service-family .g-pill{min-height:44px;padding:10px 15px;gap:8px}
-#takuzo-glass .service-family{padding:28px 0;border-top:1px solid #e5e5e5}
+#takuzo-glass .service-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#takuzo-glass .service-family .g-pill{min-height:44px;padding:10px 15px;gap:8px}
+#takuzo-glass .service-offer{position:relative;transition:background .15s}
+#takuzo-glass .service-offer:hover{background:#f7f7f7}
+#takuzo-glass .service-offer-link:after{content:"";position:absolute;inset:0;border-radius:inherit}
+#takuzo-glass .service-offer-link:focus-visible{outline:none}
+#takuzo-glass .service-offer:has(.service-offer-link:focus-visible){outline:2px solid #444;outline-offset:-2px}
+#takuzo-glass .service-family{padding:56px 0;border-top:1px solid #e5e5e5}
 #takuzo-glass .service-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:center;gap:30px}
-#takuzo-glass .service-intro-copy{display:grid;justify-items:start;gap:7px;color:#555;max-width:61ch}
+#takuzo-glass .service-intro-copy{display:grid;justify-items:start;gap:10px;color:#555;font-size:15px;line-height:1.6;max-width:61ch}
+#takuzo-glass .service-intro-copy>.g-pill{margin-top:8px}
 #takuzo-glass .service-intro h2{font-size:clamp(25px,3.2vw,37px);line-height:1.15;letter-spacing:-.9px;font-weight:600;color:#222}
 #takuzo-glass .service-intro .g-service-actions{margin-top:7px}
 #takuzo-glass .service-project{display:block;overflow:hidden;border:1px solid #e2e2e2;border-radius:19px;background:#fff}
@@ -328,25 +296,24 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .service-project-caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:10px 13px;border-top:1px solid #e8e8e8;color:#555;font-size:12px}
 #takuzo-glass .service-project-caption strong{color:#222}
 #takuzo-glass .service-project-caption span:last-child{margin-left:auto;color:#333}
-#takuzo-glass .service-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:19px;border:1px solid #e2e2e2;border-radius:19px;background:#fff}
-#takuzo-glass .service-offer{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 18px;color:#444;font-size:14px}
+#takuzo-glass .service-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;overflow:hidden;border:1px solid #e2e2e2;border-radius:19px;background:#fff}
+#takuzo-glass .service-offer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 22px 20px;color:#555;font-size:15px;line-height:1.6}
 #takuzo-glass .service-offer+.service-offer{border-left:1px solid #e5e5e5}
 #takuzo-glass .service-offer:target{background:#f5f5f5;border-radius:18px}
-#takuzo-glass .service-offer h3{font-size:15px;font-weight:700;color:#222}
+#takuzo-glass .service-offer h3{font-size:17px;font-weight:700;color:#222}
+#takuzo-glass .service-benefit{color:#444}
+#takuzo-glass .service-points{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px}
+#takuzo-glass .service-points li{position:relative;padding-left:18px}
+#takuzo-glass .service-points li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#bbb}
+#takuzo-glass .service-reassurance{margin:8px 0 0;padding:20px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;font-size:15px;line-height:1.6;color:#555;text-align:center}
+#takuzo-glass .service-reassurance strong{color:#222}
 #takuzo-glass .service-price{font-size:21px;font-weight:700;letter-spacing:-.45px;color:#222}
-#takuzo-glass .service-scope{font-size:13px;line-height:1.6;color:#555}
-#takuzo-glass .service-offer>.g-pill,#takuzo-glass .service-offer>.g-service-actions{margin-top:auto}
-#takuzo-glass .ownership{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:0}
-#takuzo-glass .ownership>.g-eyebrow{grid-column:1/-1}
-#takuzo-glass .ownership>p:not(.g-eyebrow){font-size:65px;letter-spacing:-4px;color:#b6b6b6}
-#takuzo-glass .ownership h2{font-size:27px;margin-bottom:18px}
-#takuzo-glass .ownership p{font-size:13px;line-height:1.9;color:#666}
-#takuzo-glass .method-section{margin:48px 0}
+#takuzo-glass .method-section{margin:80px 0}
 #takuzo-glass .method-section>h2{font-size:29px;font-weight:500;letter-spacing:-.8px;margin-bottom:25px}
 #takuzo-glass .method-section ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 #takuzo-glass .method-section li>span{font-size:11px;color:#999}
-#takuzo-glass .method-section h3{font-size:13px;font-weight:600;margin:13px 0}
-#takuzo-glass .method-section p{font-size:12px;color:#777;line-height:1.8}
+#takuzo-glass .method-section h3{font-size:15px;font-weight:600;margin:10px 0 6px}
+#takuzo-glass .method-section p{font-size:15px;color:#555;line-height:1.6}
 #takuzo-glass .service-faq h2{margin-bottom:25px}
 #takuzo-glass .service-faq details:last-child{padding-bottom:0}
 #takuzo-glass .g-quote-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}
@@ -363,7 +330,6 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .g-quote-choice strong{grid-column:2;grid-row:1;font-size:14px;font-weight:700;line-height:1.4}
 #takuzo-glass .g-quote-choice small{grid-column:2/-1;grid-row:2;color:#555;font-size:13px;line-height:1.5}
 #takuzo-glass .g-quote-choice-price{grid-column:3;grid-row:1;color:#444;font-size:12px;line-height:1.5;font-weight:600;text-align:right;white-space:nowrap}
-#takuzo-glass .g-quote-help{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
 #takuzo-glass .g-quote-prompt{padding:24px;border-radius:22px;background:#f3f3f3;color:#555;font-size:14px;line-height:1.6}
 #takuzo-glass .g-quote-result-top{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
 #takuzo-glass .g-quote-change{display:none;font-size:12px}
@@ -441,10 +407,8 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .g-workspace{grid-template-columns:1fr}
  #takuzo-glass .g-selector{position:static}
  #takuzo-glass .g-panel{padding:25px}
- #takuzo-glass .guide-answers{grid-template-columns:1fr 1fr}
- #takuzo-glass .guide-answer{padding:15px;min-height:100px}
  #takuzo-glass .service-intro{grid-template-columns:1fr;gap:12px}
- #takuzo-glass .service-family{padding:20px 0}
+ #takuzo-glass .service-family{padding:36px 0}
  #takuzo-glass .service-project{display:grid;grid-template-columns:minmax(90px,36%) minmax(0,1fr);min-height:82px;border-radius:15px}
  #takuzo-glass .service-project img{height:100%;min-height:82px;aspect-ratio:16/10}
  #takuzo-glass .service-project-caption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;padding:9px 11px;column-gap:8px;border-top:0;border-left:1px solid #e8e8e8}
@@ -454,13 +418,10 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .service-offers{grid-template-columns:1fr;margin-top:14px}
  #takuzo-glass .service-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px;padding:14px}
  #takuzo-glass .service-offer .service-price{font-size:17px;white-space:nowrap}
- #takuzo-glass .service-offer>:is(p:not(.service-price),a,.g-service-actions){grid-column:1/-1}
- #takuzo-glass .service-offer>.g-pill{justify-self:start}
+ #takuzo-glass .service-offer>:is(p:not(.service-price),ul,a){grid-column:1/-1}
  #takuzo-glass .service-offer+.service-offer{border-left:0;border-top:1px solid #e5e5e5}
  #takuzo-glass .services-page .g-orb-d{right:27%;top:36px}
  #takuzo-glass .services-page .g-orb-c{left:-37px}
- #takuzo-glass .ownership{grid-template-columns:1fr}
- #takuzo-glass .ownership>p:not(.g-eyebrow){font-size:55px;line-height:1}
  #takuzo-glass .method-section ol{grid-template-columns:1fr 1fr;gap:23px}
  #takuzo-glass .g-quote-grid{grid-template-columns:1fr}
  #takuzo-glass #simulateur{padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
@@ -496,16 +457,9 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .g-clients>span{grid-column:1/-1;text-align:left;font-size:11px;text-transform:none;letter-spacing:0}
  #takuzo-glass .g-clients a{display:flex;justify-content:center;align-items:center;min-height:44px}
  #takuzo-glass .g-panel{padding:23px 20px;border-radius:25px}
- #takuzo-glass .guide-answers{grid-template-columns:1fr}
- #takuzo-glass .guide-answer{min-height:78px}
- #takuzo-glass .guide h2{font-size:25px}
- #takuzo-glass .guide legend{font-size:17px}
- #takuzo-glass .guide-actions .g-pill{padding:13px 16px;font-size:11px;min-height:48px}
  #takuzo-glass .services-heading{padding-bottom:13px}
  #takuzo-glass .service-nav{gap:0 8px}
- #takuzo-glass .service-index .g-pill{padding-inline:10px}
  #takuzo-glass .g-project-bottom h2{font-size:25px}
- #takuzo-glass .g-project-note{font-size:13px}
  #takuzo-glass .g-summary{padding:22px}
  #takuzo-glass .g-select,#takuzo-glass #contactForm :is(input,select,textarea){font-size:16px}
  #takuzo-glass #contactForm>div:first-child{grid-template-columns:1fr}
@@ -519,3 +473,67 @@ button:disabled{cursor:default;opacity:.45}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#takuzo-glass .g-preview-image{transition:none}}
 
 @tailwind utilities;
+
+/* Accueil : la chambre seule, plein écran, sans en-tête ni pied de page. */
+#takuzo-glass.room-page{overflow:hidden}
+#takuzo-glass .room{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(120% 90% at 60% 55%,#ffffff 0%,#f3efe8 60%,#e9e3d9 100%)}
+#takuzo-glass .room-intro{position:absolute;top:28px;left:32px;z-index:1;pointer-events:none;transition:opacity .4s}
+#takuzo-glass .room-intro h1{font-size:22px;line-height:1.2;letter-spacing:-.03em;font-weight:600;color:#1d1d1f}
+#takuzo-glass .room-kicker{margin-top:4px;font-size:13px;color:#6a6a6a}
+#takuzo-glass .room-lang,#takuzo-glass .room-legal{position:absolute;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#555;text-decoration:underline;text-underline-offset:4px}
+#takuzo-glass .room-lang{top:20px;right:32px;font-weight:600}
+#takuzo-glass .room-legal{right:32px;bottom:12px}
+#takuzo-glass .room-hint{position:absolute;left:32px;bottom:24px;z-index:1;max-width:34ch;font-size:14px;color:#555;pointer-events:none;transition:opacity .6s}
+#takuzo-glass .room-hint.is-done,#takuzo-glass .room.is-focused .room-intro,#takuzo-glass .room.is-focused .room-hint,#takuzo-glass .room.is-focused .room-legal{opacity:0;pointer-events:none}
+#takuzo-glass .room-caption{position:absolute;left:50%;bottom:28px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:calc(100% - 32px);text-align:center;transform:translateX(-50%);pointer-events:none}
+#takuzo-glass .room-caption strong{font-size:18px;font-weight:600;color:#1d1d1f}
+#takuzo-glass .room-caption span{font-size:13px;color:#666}
+#takuzo-glass .room-mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0}
+#takuzo-glass .room-mail a{font-weight:600;color:#1d1d1f;overflow-wrap:anywhere}
+#takuzo-glass .room-mail button{min-height:36px;padding:0 14px;border:1px solid #ddd;border-radius:10px;background:#fff;font:inherit;font-size:13px;color:#222;cursor:pointer}
+#takuzo-glass .room-mail button:hover{background:#f3f3f3}
+#takuzo-glass .room-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+#takuzo-glass .room-facts{display:grid;gap:10px;margin:14px 0 16px}
+#takuzo-glass .room-facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#888}
+#takuzo-glass .room-facts dd{font-size:14px;color:#222}
+#takuzo-glass .room-prices{margin:0 0 14px;padding:0;list-style:none}
+#takuzo-glass .room-prices li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;color:#333}
+#takuzo-glass .room-prices strong{flex:none;font-weight:600;color:#1d1d1f}
+#takuzo-glass .room-stage{position:absolute;inset:0;z-index:0;touch-action:manipulation}
+#takuzo-glass .room-stage canvas{display:block;width:100%;height:100%}
+#takuzo-glass .room-stage.is-hovering canvas{cursor:pointer}
+#takuzo-glass .room-tip{position:absolute;z-index:2;pointer-events:none;padding:7px 12px;border-radius:999px;background:#181818;color:#fff;font-size:12px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px))}
+#takuzo-glass .room-keys{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:0 20px;width:100%;max-width:1280px;margin:24px auto 0;padding:0 40px}
+#takuzo-glass .room-keys :is(a,button){min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-size:14px;color:#222;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#takuzo-glass .room-keys [aria-pressed=true]{font-weight:700}
+#takuzo-glass .room-panel:focus{outline:none}
+#takuzo-glass .room-panel{position:absolute;z-index:3;top:50%;right:max(24px,calc(50% - 616px));width:min(380px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;padding:22px;border:1px solid #fff;border-radius:26px;background:#ffffffee;box-shadow:0 20px 60px #0000001a;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateY(-50%)}
+#takuzo-glass .room-panel:target{display:block}
+#takuzo-glass .room-panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#takuzo-glass .room-panel h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+#takuzo-glass .room-panel p{font-size:15px;line-height:1.6;color:#555}
+#takuzo-glass .room-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f1f1f1;font-size:22px;line-height:1;color:#222;cursor:pointer}
+#takuzo-glass .room-close:hover{background:#e6e6e6}
+#takuzo-glass .room-projects{display:grid;gap:4px;margin:0 0 6px;padding:0;list-style:none}
+#takuzo-glass .room-projects :is(a,.room-item){display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:14px;padding:8px;border-radius:16px}
+#takuzo-glass .room-projects a:hover{background:#f3f3f3}
+#takuzo-glass .room-projects img{width:88px;height:56px;object-fit:cover;object-position:top;border-radius:10px;background:#eee}
+#takuzo-glass .room-projects strong{display:block;font-size:15px;font-weight:600;color:#222}
+#takuzo-glass .room-projects span span{display:block;font-size:13px;line-height:1.45;color:#666}
+#takuzo-glass .room-projects .room-tag{margin-top:4px;font-size:12px;font-weight:600;color:#333}
+#takuzo-glass .room-projects .room-tag span{display:inline;font:inherit;color:inherit}
+@media(prefers-reduced-motion:no-preference){#takuzo-glass .room-panel:not([hidden]){animation:room-in .35s ease-out}}
+@keyframes room-in{from{opacity:0;translate:0 10px}}
+@media(max-width:700px){
+ #takuzo-glass .room-intro{top:18px;left:20px}
+ #takuzo-glass .room-intro h1{font-size:19px}
+ #takuzo-glass .room-lang{top:10px;right:20px}
+ #takuzo-glass .room-hint{left:20px;right:20px;bottom:44px}
+ #takuzo-glass .room-legal{right:auto;left:20px;bottom:0}
+ #takuzo-glass .room-keys{padding:0 20px}
+ #takuzo-glass .room-panel{top:auto;right:12px;bottom:12px;left:12px;width:auto;max-height:58%;transform:none}
+}
+#takuzo-glass .room:not(.is-ready) .room-keys{position:absolute;top:96px;left:0;max-width:640px;margin:0}
+#takuzo-glass .room.is-ready .room-keys:not(:focus-within){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#takuzo-glass .room.is-ready .room-keys:focus-within{position:absolute;left:50%;bottom:16px;z-index:3;width:max-content;max-width:calc(100% - 32px);margin:0;padding:4px 18px;justify-content:center;border-radius:24px;background:#ffffffeb;box-shadow:0 8px 30px #00000014;transform:translateX(-50%)}
+#takuzo-glass .room[data-da=night] :is(.room-intro h1,.room-kicker,.room-hint,.room-lang,.room-legal,.room-caption strong,.room-caption span){color:#f1ecff}
