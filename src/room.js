@@ -3,9 +3,37 @@
 import {
   WebGLRenderer, Scene, OrthographicCamera, Vector2, Vector3, Raycaster, Group, Mesh, Points, Color,
   BoxGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, PlaneGeometry, ConeGeometry, IcosahedronGeometry, TorusGeometry, BufferGeometry, Float32BufferAttribute,
-  MeshStandardMaterial, MeshBasicMaterial, PointsMaterial, CanvasTexture, SRGBColorSpace, RepeatWrapping,
+  MeshStandardMaterial, MeshToonMaterial, MeshBasicMaterial, PointsMaterial, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   HemisphereLight, DirectionalLight, PointLight, SpotLight, ACESFilmicToneMapping, PCFSoftShadowMap, DoubleSide, MathUtils,
 } from 'three';
+
+// Directions artistiques : ?da=night | sunset | pop (base par défaut).
+const THEMES = {
+  base: {
+    wall: '#f3efe8', skirting: '#d9d2c6', floor: ['#e6d6bd', '#e1cfb3', '#e9dbc4', '#cdb898'], rug: '#e2ddd4',
+    sky: ['#9fc8ec', '#f3e6d6', '#8fa2c0'], hemi: ['#ffffff', '#d9cdbd'], fill: '#fff6ec', sun: '#fff1dc',
+    sunPower: 1, ambient: 1, exposure: 1.15, bg: '',
+  },
+  night: {
+    wall: '#2e2f52', skirting: '#1f2038', floor: ['#3b3452', '#372f4c', '#40395a', '#2a2440'], rug: '#5b3a6e',
+    sky: ['#070a24', '#3b1f5c', '#1a1f45'], hemi: ['#8a8cff', '#2a1f3d'], fill: '#b39cff', sun: '#7aa0ff',
+    sunPower: 0.25, ambient: 0.55, exposure: 1.05, neon: true,
+    bg: 'radial-gradient(120% 90% at 60% 55%,#2a2350 0%,#15132b 60%,#0b0a18 100%)',
+  },
+  sunset: {
+    wall: '#f0c3a2', skirting: '#d9a382', floor: ['#c98e5e', '#c4885a', '#cf9566', '#a8714a'], rug: '#e9b98c',
+    sky: ['#ff8a6b', '#ffd2a1', '#a8648c'], hemi: ['#ffd9c2', '#b07a6a'], fill: '#ffb38a', sun: '#ff9248',
+    sunPower: 1.15, ambient: 0.9, exposure: 1.1,
+    bg: 'radial-gradient(120% 90% at 60% 55%,#ffe3cc 0%,#f4b99a 60%,#d98f7f 100%)',
+  },
+  pop: {
+    wall: '#8fd0f5', skirting: '#ffffff', floor: ['#ffcf56', '#ffc93c', '#ffd66e', '#e0a92c'], rug: '#ff5d73',
+    sky: ['#3fb8ff', '#d6f3ff', '#6f8dff'], hemi: ['#ffffff', '#ffe2a8'], fill: '#ffffff', sun: '#ffffff',
+    sunPower: 0.9, ambient: 1.1, exposure: 1.05, toon: true,
+    bg: 'radial-gradient(120% 90% at 60% 55%,#fff7e0 0%,#ffe9a8 60%,#ffd56b 100%)',
+  },
+};
+const DA = THEMES[new URLSearchParams(location.search).get('da')] ?? THEMES.base;
 
 const root = document.querySelector('[data-room]');
 if (root && supportsWebGL()) {
@@ -37,7 +65,7 @@ function init(root) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = DA.exposure;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   stage.prepend(renderer.domElement);
 
@@ -52,9 +80,12 @@ function init(root) {
   const parallax = new Vector2();
 
   // ---------- Matériaux & helpers ----------
-  const mat = (color, extra = {}) => new MeshStandardMaterial({ color, roughness: 0.82, metalness: 0, ...extra });
+  const TOON_KEYS = ['map', 'emissive', 'emissiveIntensity', 'transparent', 'opacity', 'side', 'flatShading'];
+  const mat = (color, extra = {}) => DA.toon
+    ? new MeshToonMaterial({ color, ...Object.fromEntries(Object.entries(extra).filter(([key]) => TOON_KEYS.includes(key))) })
+    : new MeshStandardMaterial({ color, roughness: 0.82, metalness: 0, ...extra });
   const M = {
-    wall: mat('#f3efe8'), skirting: mat('#d9d2c6'), oak: mat('#cfae85', { roughness: 0.7 }), walnut: mat('#6b4a33', { roughness: 0.6 }),
+    wall: mat(DA.wall), skirting: mat(DA.skirting), oak: mat('#cfae85', { roughness: 0.7 }), walnut: mat('#6b4a33', { roughness: 0.6 }),
     black: mat('#1d1d1f', { roughness: 0.5 }), white: mat('#f7f6f3'), alu: mat('#c9ccd0', { roughness: 0.32, metalness: 0.65 }),
     linen: mat('#f2efe9'), indigo: mat('#46557a'), cork: mat('#c79a68'), green: mat('#6f8f5a', { flatShading: true }),
     pot: mat('#3d4655'), glass: new MeshStandardMaterial({ color: '#dfeefa', transparent: true, opacity: 0.12, roughness: 0.05 }),
@@ -82,10 +113,10 @@ function init(root) {
 
   // ---------- Coque de la pièce ----------
   const floorTex = canvasTexture(512, 512, (c, w, h) => {
-    c.fillStyle = '#e6d6bd'; c.fillRect(0, 0, w, h);
+    c.fillStyle = DA.floor[0]; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 8; i++) {
-      c.fillStyle = i % 2 ? '#e1cfb3' : '#e9dbc4'; c.fillRect(0, i * 64, w, 64);
-      c.fillStyle = '#cdb898'; c.fillRect(0, i * 64, w, 2);
+      c.fillStyle = i % 2 ? DA.floor[1] : DA.floor[2]; c.fillRect(0, i * 64, w, 64);
+      c.fillStyle = DA.floor[3]; c.fillRect(0, i * 64, w, 2);
       c.fillRect(((i * 197) % 400) + 40, i * 64, 2, 64);
     }
   }).texture;
@@ -102,10 +133,10 @@ function init(root) {
 
   // Ciel visible par la fenêtre : dégradé, soleil et silhouette du mont Fuji.
   const sky = canvasTexture(512, 384, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#9fc8ec'); g.addColorStop(1, '#f3e6d6');
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, DA.sky[0]); g.addColorStop(1, DA.sky[1]);
     c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.fillStyle = '#ffe9c7'; c.beginPath(); c.arc(w * 0.7, h * 0.32, 26, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#8fa2c0'; c.beginPath(); c.moveTo(w * 0.05, h); c.lineTo(w * 0.42, h * 0.5); c.lineTo(w * 0.58, h * 0.5); c.lineTo(w * 0.95, h); c.fill();
+    c.fillStyle = DA.sky[2]; c.beginPath(); c.moveTo(w * 0.05, h); c.lineTo(w * 0.42, h * 0.5); c.lineTo(w * 0.58, h * 0.5); c.lineTo(w * 0.95, h); c.fill();
     c.fillStyle = '#f6f7fb'; c.beginPath(); c.moveTo(w * 0.36, h * 0.58); c.lineTo(w * 0.42, h * 0.5); c.lineTo(w * 0.58, h * 0.5); c.lineTo(w * 0.64, h * 0.58);
     c.lineTo(w * 0.57, h * 0.62); c.lineTo(w * 0.5, h * 0.57); c.lineTo(w * 0.44, h * 0.62); c.fill();
   }).texture;
@@ -113,14 +144,14 @@ function init(root) {
   skyPlane.position.set(-3.45, 1.75, -0.2); skyPlane.rotation.y = Math.PI / 2; scene.add(skyPlane);
 
   // ---------- Lumières ----------
-  const hemi = new HemisphereLight('#ffffff', '#d9cdbd', 0.5); scene.add(hemi);
+  const hemi = new HemisphereLight(DA.hemi[0], DA.hemi[1], 0.5); scene.add(hemi);
   // Plafond invisible : il ne fait qu'empêcher le soleil de passer par-dessus les murs.
   const ceiling = new Mesh(new BoxGeometry(6.6, 0.1, 10), new MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
   ceiling.position.set(0, 3.25, 1.6); ceiling.castShadow = true; scene.add(ceiling);
   const wallShade = new Mesh(new BoxGeometry(0.2, 3.2, 4), ceiling.material);
   wallShade.position.set(-3.1, 1.6, 5.2); wallShade.castShadow = true; scene.add(wallShade);
-  const fill = new DirectionalLight('#fff6ec', 0.55); fill.position.set(8, 9, 10); scene.add(fill);
-  const sun = new DirectionalLight('#fff1dc', 0);
+  const fill = new DirectionalLight(DA.fill, 0.55); fill.position.set(8, 9, 10); scene.add(fill);
+  const sun = new DirectionalLight(DA.sun, 0);
   sun.position.set(-9, 6.5, 1.2); sun.target.position.set(0, 0, -0.6);
   sun.castShadow = true; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 25 });
@@ -432,7 +463,14 @@ function init(root) {
     const light = new PointLight('#ffc98a', 0, 4, 1.8); light.position.set(x, y, z); scene.add(light); return light;
   });
 
-  add(new Mesh(new CylinderGeometry(1.05, 1.05, 0.012, 48), mat('#e2ddd4')), scene, { cast: false }).position.set(-0.75, 0.006, 0.2);
+  add(new Mesh(new CylinderGeometry(1.05, 1.05, 0.012, 48), mat(DA.rug)), scene, { cast: false }).position.set(-0.75, 0.006, 0.2);
+  // Ambiance nuit : rubans LED néon en haut des murs.
+  if (DA.neon) {
+    for (const [color, w, d, x, z, lx, lz] of [['#ff2a6d', 6, 0.04, 0, -2.97, 0.8, -2.5], ['#05d9e8', 0.04, 6, -2.97, 0, -2.5, 0.8]]) {
+      box(w, 0.03, d, new MeshBasicMaterial({ color, toneMapped: false }), x, 3.1, z, scene, { cast: false, receive: false });
+      const light = new PointLight(color, 6, 7, 1.4); light.position.set(lx, 2.9, lz); scene.add(light);
+    }
+  }
 
   // Meuble bas + platine vinyle + enceintes → musique.
   box(0.45, 0.55, 1.5, M.walnut, -2.75, 0.275, 1.75);
@@ -670,7 +708,7 @@ function init(root) {
     const s = state.shutters; s.value += (s.target - s.value) * (reduced ? 1 : Math.min(1, dt * 1.6));
     const open = ease(MathUtils.clamp(s.value, 0, 1));
     shutters.forEach(({ pivot, sign }) => { pivot.rotation.y = sign * open * 1.62; });
-    sun.intensity = 5.5 * open; hemi.intensity = 0.55 + 0.75 * open; fill.intensity = 0.45 + 0.75 * open;
+    sun.intensity = 5.5 * open * DA.sunPower; hemi.intensity = (0.55 + 0.75 * open) * DA.ambient; fill.intensity = (0.45 + 0.75 * open) * DA.ambient;
     skyPlane.material.color.setScalar(0.35 + 0.65 * open);
 
     for (const [key, light, max] of [['lamp', lampLight, 9], ['andon', andonLight, 3.2]]) {
@@ -758,6 +796,8 @@ function init(root) {
     event.preventDefault(); running = false; cancelAnimationFrame(frame); root.classList.remove('is-ready');
   });
 
+  if (DA.bg) root.style.background = DA.bg;
+  root.dataset.da = Object.keys(THEMES).find(key => THEMES[key] === DA);
   root.classList.add('is-ready');
   syncKeys();
   frame = requestAnimationFrame(tick);

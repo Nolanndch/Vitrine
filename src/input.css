@@ -536,3 +536,4 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .room:not(.is-ready) .room-keys{position:absolute;top:96px;left:0;max-width:640px;margin:0}
 #takuzo-glass .room.is-ready .room-keys:not(:focus-within){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 #takuzo-glass .room.is-ready .room-keys:focus-within{position:absolute;left:50%;bottom:16px;z-index:3;width:max-content;max-width:calc(100% - 32px);margin:0;padding:4px 18px;justify-content:center;border-radius:24px;background:#ffffffeb;box-shadow:0 8px 30px #00000014;transform:translateX(-50%)}
+#takuzo-glass .room[data-da=night] :is(.room-intro h1,.room-kicker,.room-hint,.room-lang,.room-legal,.room-caption strong,.room-caption span){color:#f1ecff}
