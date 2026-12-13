@@ -327,26 +327,28 @@ function init(root) {
   const gaming = group(0, 0, 0);
   box(0.1, 0.03, 0.12, M.black, 1.5, 0.475, -2.8, gaming);
   box(1.05, 0.62, 0.05, M.black, 1.5, 0.82, -2.82, gaming);
-  let blink = true;
-  const gameArt = new Image(); gameArt.decoding = 'async';
-  gameArt.src = new URL('../images/grow-a-farm.webp', import.meta.url).href;
-  const tv = canvasTexture(320, 192, (c, w, h) => {
-    c.fillStyle = '#101423'; c.fillRect(0, 0, w, h);
-    // L'écran de la télé affiche le jeu Roblox dès que l'image est chargée.
-    if (gameArt.complete && gameArt.naturalWidth) {
-      const scale = Math.max(w / gameArt.naturalWidth, h / gameArt.naturalHeight);
-      c.drawImage(gameArt, (w - gameArt.naturalWidth * scale) / 2, 0, gameArt.naturalWidth * scale, gameArt.naturalHeight * scale);
-      c.fillStyle = '#000000aa'; c.fillRect(0, h - 34, w, 34);
-      c.fillStyle = '#fff'; c.font = `700 15px "Space Mono", monospace`; c.textAlign = 'center';
-      c.fillText(blink ? '▶ PRESS START' : 'GROW A FARM', w / 2, h - 12);
-      return;
-    }
-    for (let i = 0; i < 40; i++) { c.fillStyle = i % 3 ? '#ffffff55' : '#ffd36e88'; c.fillRect((i * 83) % w, (i * 47) % (h - 60), 2, 2); }
-    c.fillStyle = '#c8553d'; c.fillRect(w / 2 - 18, 52, 36, 36);
-    c.fillStyle = '#f4efe6'; c.font = `700 26px "Space Mono", monospace`; c.textAlign = 'center'; c.fillText('TAKUZO', w / 2, 122);
-    if (blink) { c.font = `400 13px "Space Mono", monospace`; c.fillText('▶ PRESS START', w / 2, 158); }
+  // La télé présente mes jeux à tour de rôle : vitrine, pas jeu jouable.
+  const games = [
+    ['images/grow-a-farm.webp', 'GROW A FARM', 'ROBLOX'],
+    ['images/the-beginning-of-the-end.webp', 'THE BEGINNING OF THE END', 'EN DÉVELOPPEMENT'],
+  ].map(([src, title, tag]) => {
+    const image = new Image(); image.decoding = 'async'; image.src = new URL(`../${src}`, import.meta.url).href;
+    return { image, title, tag };
   });
-  gameArt.addEventListener('load', () => tv.redraw(), { once: true });
+  let gameIndex = 0;
+  const tv = canvasTexture(384, 216, (c, w, h) => {
+    c.fillStyle = '#101423'; c.fillRect(0, 0, w, h);
+    const { image, title, tag } = games[gameIndex];
+    if (image.complete && image.naturalWidth) {
+      const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
+      c.drawImage(image, (w - image.naturalWidth * scale) / 2, (h - image.naturalHeight * scale) / 2, image.naturalWidth * scale, image.naturalHeight * scale);
+    }
+    const g = c.createLinearGradient(0, h - 70, 0, h); g.addColorStop(0, '#00000000'); g.addColorStop(1, '#000000cc');
+    c.fillStyle = g; c.fillRect(0, h - 70, w, 70);
+    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `700 17px ${FONT}`; c.fillText(title, 14, h - 30);
+    c.fillStyle = '#ffffffb3'; c.font = `400 11px "Space Mono", monospace`; c.fillText(tag, 14, h - 13);
+  });
+  games.forEach(({ image }) => image.addEventListener('load', () => tv.redraw(), { once: true }));
   const tvScreen = new Mesh(new PlaneGeometry(0.97, 0.54), new MeshBasicMaterial({ map: tv.texture, toneMapped: false }));
   tvScreen.position.set(1.5, 0.82, -2.793); gaming.add(tvScreen);
   const consoleBody = group(0.98, 0.46, -2.62, gaming);
@@ -633,7 +635,7 @@ function init(root) {
     });
 
     // Écrans.
-    blinkTimer += dt; if (blinkTimer > 0.6) { blinkTimer = 0; blink = !blink; tv.redraw(); }
+    blinkTimer += dt; if (blinkTimer > 4) { blinkTimer = 0; gameIndex = (gameIndex + 1) % games.length; tv.redraw(); }
     shotTimer += dt; if (shotTimer > 3.2 && shots.length) { shotTimer = 0; shotIndex = (shotIndex + 1) % shots.length; laptopScreen.redraw(); }
 
     // Horloge.

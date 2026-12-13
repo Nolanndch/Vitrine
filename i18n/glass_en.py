@@ -197,6 +197,11 @@ T = {
     'Mise en ligne incluse': 'Publishing included',
     'Paiements et livraison configurés': 'Payments and shipping set up',
     'Voir mes projets': 'See my work',
+    'Les jeux que je conçois et développe, en plus des sites.': 'The games I design and build, alongside websites.',
+    'Jeu de ferme sur Roblox : récolter, vendre au marché, agrandir sa ferme.': 'A farming game on Roblox: harvest, sell at the market, grow your farm.',
+    'Publié · Voir sur Roblox': 'Released · See it on Roblox',
+    'Survie en 3D isométrique dans un monde généré à l’infini : fouiller, s’orienter, tenir face à la météo.': 'Isometric 3D survival in an endlessly generated world: scavenge, find your way, weather the elements.',
+    'En développement · Godot 4': 'In development · Godot 4',
     'Mes jeux Roblox, jouables directement dans votre navigateur ou sur l’application.': 'My Roblox games, playable right in your browser or in the app.',
     'Application web et IA': 'Web app and AI',
     'Bientôt': 'Soon',
@@ -245,4 +250,4 @@ T = {
     'ou décrivez simplement votre objectif. Nous préciserons ensemble les fonctionnalités utiles, la solution et le périmètre avant tout engagement.': 'or simply describe your goal. Together we’ll define the useful features, the solution and the scope before any commitment.',
     'simulateur de tarifs': 'pricing simulator',
 }
-KEEP = {'Grow a Farm', 'Roblox', '#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}
+KEEP = {'Grow a Farm', 'The Beginning of the End', '#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}
