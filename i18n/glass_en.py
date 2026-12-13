@@ -197,6 +197,7 @@ T = {
     'Mise en ligne incluse': 'Publishing included',
     'Paiements et livraison configurés': 'Payments and shipping set up',
     'Voir mes projets': 'See my work',
+    'Mes jeux Roblox, jouables directement dans votre navigateur ou sur l’application.': 'My Roblox games, playable right in your browser or in the app.',
     'Application web et IA': 'Web app and AI',
     'Bientôt': 'Soon',
     'Bienvenue dans ma chambre. Cliquez sur les objets pour l’explorer.': 'Welcome to my room. Click the objects to explore it.',
@@ -244,4 +245,4 @@ T = {
     'ou décrivez simplement votre objectif. Nous préciserons ensemble les fonctionnalités utiles, la solution et le périmètre avant tout engagement.': 'or simply describe your goal. Together we’ll define the useful features, the solution and the scope before any commitment.',
     'simulateur de tarifs': 'pricing simulator',
 }
-KEEP = {'#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}
+KEEP = {'Grow a farm · Roblox', 'Le Potager', '#fafafa', '7venworld.com', 'ambleme.fr', 'calciori.vercel.app', 'influlabia.fr', 'github.com/Nolanndch ↗'}

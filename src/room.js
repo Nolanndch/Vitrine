@@ -231,6 +231,8 @@ function init(root) {
   }
 
   // Photo encadrée → page « Le studio ».
+  const portraitImage = new Image(); portraitImage.decoding = 'async';
+  portraitImage.src = new URL('../images/nolann-portrait.webp', import.meta.url).href;
   const photo = group(-1.85, 1.78, -2.985);
   box(0.46, 0.58, 0.03, M.black, 0, 0, 0, photo);
   const portrait = canvasTexture(256, 320, (c, w, h) => {
@@ -240,7 +242,9 @@ function init(root) {
     c.fillStyle = '#2a2a2a'; c.beginPath(); c.arc(w / 2, h * 0.44, 36, 0, 7); c.fill();
     c.beginPath(); c.ellipse(w / 2, h * 0.78, 64, 44, 0, Math.PI, 0); c.fill();
     c.fillStyle = '#2a2a2a'; c.font = `600 16px ${FONT}`; c.textAlign = 'center'; c.fillText('N · D', w / 2, h - 38);
+    if (portraitImage.complete && portraitImage.naturalWidth) c.drawImage(portraitImage, 0, 0, w, h);
   });
+  portraitImage.addEventListener('load', () => portrait.redraw(), { once: true });
   const portraitMesh = add(new Mesh(new PlaneGeometry(0.4, 0.52), mat('#ffffff', { map: portrait.texture })), photo, { cast: false });
   portraitMesh.position.z = 0.016;
   interactive('photo', photo, new Vector3(-1.85, 1.7, -2.9));
@@ -251,6 +255,53 @@ function init(root) {
     const record = box(0.02, 0.3, 0.3, mat(color), -1.2 + i * 0.05, 1.765, -2.86); record.rotation.z = i === 5 ? -0.35 : 0;
     if (i === 5) record.position.x += 0.05;
   });
+
+  // Affiche cyberpunk au-dessus de la télé.
+  const neon = canvasTexture(300, 420, (c, w, h) => {
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0d0221'); g.addColorStop(0.6, '#2a0b4f'); g.addColorStop(1, '#12002a');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const sunG = c.createLinearGradient(0, 90, 0, 220); sunG.addColorStop(0, '#ffd23f'); sunG.addColorStop(1, '#ff2a6d');
+    c.fillStyle = sunG; c.beginPath(); c.arc(w / 2, 180, 78, Math.PI, 0); c.fill();
+    c.fillStyle = '#2a0b4f'; for (let y = 140; y < 182; y += 10) c.fillRect(0, y, w, 3);
+    for (let i = 0; i < 14; i++) {
+      const bw = 14 + ((i * 37) % 22), bh = 40 + ((i * 53) % 110), x = i * 22 - 6;
+      c.fillStyle = '#05010f'; c.fillRect(x, 250 - bh, bw, bh);
+      c.fillStyle = i % 3 ? '#05d9e8' : '#ff2a6d';
+      for (let y = 250 - bh + 6; y < 246; y += 9) if ((x + y) % 3) c.fillRect(x + 3, y, 2, 2);
+    }
+    c.strokeStyle = '#ff2a6d'; c.lineWidth = 1.5;
+    for (let i = 0; i < 9; i++) { const y = 250 + i * i * 2.2; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+    for (let i = -6; i <= 6; i++) { c.beginPath(); c.moveTo(w / 2 + i * 8, 250); c.lineTo(w / 2 + i * 60, h); c.stroke(); }
+    c.fillStyle = '#05d9e8'; c.shadowColor = '#05d9e8'; c.shadowBlur = 12;
+    c.font = `700 34px ${FONT}`; c.textAlign = 'center'; c.fillText('NEON CITY', w / 2, 60);
+    c.font = `700 22px "Noto Sans JP", ${FONT}`; c.fillStyle = '#ff2a6d'; c.shadowColor = '#ff2a6d'; c.fillText('ネオ東京', w / 2, 92);
+  });
+  const neonMesh = add(new Mesh(new PlaneGeometry(0.58, 0.82), new MeshBasicMaterial({ map: neon.texture, toneMapped: false })), scene, { cast: false });
+  neonMesh.position.set(1.5, 1.95, -2.995);
+
+  // Figurine de manga et sa boule de cristal à étoiles, sur l'étagère.
+  const figure = group(-0.6, 1.615, -2.86); figure.scale.setScalar(1.6);
+  const orange = mat('#f08a24'), skin = mat('#f1c9a5'), navy = mat('#25407a');
+  cyl(0.05, 0.055, 0.015, M.black, 0, 0.0075, 0, figure, 20);
+  for (const x of [-0.018, 0.018]) box(0.026, 0.07, 0.03, orange, x, 0.05, 0, figure);
+  box(0.06, 0.012, 0.034, navy, 0, 0.09, 0, figure);
+  box(0.064, 0.06, 0.036, orange, 0, 0.125, 0, figure);
+  for (const side of [-1, 1]) {
+    const armPiece = box(0.018, 0.06, 0.02, skin, side * 0.042, 0.125, 0, figure); armPiece.rotation.z = side * 0.35;
+    box(0.022, 0.016, 0.024, navy, side * 0.05, 0.1, 0, figure);
+  }
+  add(new Mesh(new SphereGeometry(0.025, 16, 12), skin), figure).position.set(0, 0.18, 0);
+  [[0, 0.225, 0, 0], [-0.025, 0.215, 0, 0.7], [0.025, 0.215, 0, -0.7], [-0.012, 0.222, -0.015, 0.35], [0.012, 0.222, -0.015, -0.35], [0, 0.205, -0.025, 0]].forEach(([x, y, z, tilt]) => {
+    const spike = add(new Mesh(new ConeGeometry(0.014, 0.045, 6), M.black), figure); spike.position.set(x, y, z); spike.rotation.set(z ? -0.6 : 0, 0, tilt);
+  });
+  const starBall = canvasTexture(128, 64, (c, w, h) => {
+    c.fillStyle = '#f7a21b'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#d7261e';
+    for (const [x, y] of [[22, 26], [38, 40], [22, 40], [38, 26]]) {
+      c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 3 : 7, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill();
+    }
+  });
+  add(new Mesh(new SphereGeometry(0.045, 20, 14), mat('#ffffff', { map: starBall.texture, roughness: 0.15, transparent: true, opacity: 0.92 })), scene).position.set(-0.45, 1.66, -2.84);
 
   // Affiche façon jeu vidéo.
   const poster = canvasTexture(280, 400, (c, w, h) => {
@@ -290,10 +341,19 @@ function init(root) {
   box(0.34, 0.07, 0.24, M.white, 0, 0.035, 0, consoleBody);
   box(0.2, 0.004, 0.01, M.black, 0.02, 0.071, 0.08, consoleBody, { cast: false });
   add(new Mesh(new SphereGeometry(0.012, 8, 6), mat('#6fd08c', { emissive: '#3fbf6a', emissiveIntensity: 1.5 })), consoleBody, { cast: false }).position.set(-0.13, 0.04, 0.12);
-  const pad = group(2.05, 0.46, -2.58, gaming); pad.rotation.y = -0.5;
-  box(0.16, 0.035, 0.08, M.white, 0, 0.018, 0, pad);
-  for (const x of [-0.08, 0.08]) cyl(0.035, 0.035, 0.035, M.white, x, 0.018, 0.02, pad, 16);
-  for (const [x, color] of [[0.06, '#c8553d'], [0.085, '#46557a']]) cyl(0.008, 0.008, 0.01, mat(color), x, 0.04, 0, pad, 10);
+  // Manette façon Xbox en plastique bleu transparent : on devine l'électronique à l'intérieur.
+  const pad = group(2.0, 0.46, -2.56, gaming); pad.rotation.y = -0.45; pad.scale.setScalar(1.35);
+  const clearBlue = mat('#3d86e8', { transparent: true, opacity: 0.62, roughness: 0.12 });
+  box(0.17, 0.036, 0.085, clearBlue, 0, 0.02, 0, pad);
+  for (const side of [-1, 1]) {
+    const grip = box(0.05, 0.034, 0.1, clearBlue, side * 0.068, 0.018, 0.05, pad); grip.rotation.y = side * 0.45;
+  }
+  box(0.11, 0.012, 0.05, mat('#1f2f4a'), 0, 0.02, 0, pad, { cast: false });
+  for (const [x, z] of [[-0.05, -0.012], [0.028, 0.025]]) cyl(0.013, 0.013, 0.02, M.black, x, 0.045, z, pad, 14);
+  for (const [x, z, color] of [[0.062, 0.0, '#3bb54a'], [0.077, -0.014, '#d84a3a'], [0.047, -0.014, '#3a7bd8'], [0.062, -0.028, '#e7c33b']]) {
+    add(new Mesh(new SphereGeometry(0.0065, 10, 8), mat(color, { roughness: 0.3 })), pad, { cast: false }).position.set(x, 0.04, z);
+  }
+  add(new Mesh(new SphereGeometry(0.009, 12, 8), mat('#ffffff', { emissive: '#bfe0ff', emissiveIntensity: 1 })), pad, { cast: false }).position.set(0, 0.04, -0.03);
   interactive('console', gaming, new Vector3(1.5, 0.75, -2.7));
 
   // Lanterne japonaise (andon).

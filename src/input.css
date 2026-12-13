@@ -482,7 +482,7 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .room-intro{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:8px 40px 0;pointer-events:none}
 #takuzo-glass .room-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#777}
 #takuzo-glass .room-intro h1{font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.04em;font-weight:500;max-width:16ch;margin:10px 0}
-#takuzo-glass .room-hint{font-size:15px;color:#666;transition:opacity .6s}
+#takuzo-glass .room-hint{max-width:30ch;font-size:15px;color:#666;transition:opacity .6s}
 #takuzo-glass .room-hint.is-done{opacity:0}
 #takuzo-glass .room-intro{transition:opacity .4s}
 #takuzo-glass .room.has-panel .room-intro{opacity:0}
@@ -508,6 +508,12 @@ button:disabled{cursor:default;opacity:.45}
 #takuzo-glass .room-projects span span{font-size:13px;color:#666}
 #takuzo-glass .room-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding:0;list-style:none}
 #takuzo-glass .room-slots li{display:grid;place-items:center;aspect-ratio:3/4;border:1.5px dashed #ccc;border-radius:12px;font-size:12px;color:#888}
+#takuzo-glass .room-slots li:has(.room-game){border:0}
+#takuzo-glass .room-game{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:100%;height:100%;padding:10px;border-radius:12px;background:linear-gradient(160deg,#9bd77a,#3f8f3a);color:#fff;text-align:left;transition:transform .15s}
+#takuzo-glass .room-game:hover{transform:translateY(-2px)}
+#takuzo-glass .room-game-art{font-size:28px;margin-bottom:auto}
+#takuzo-glass .room-game strong{font-size:14px;font-weight:700}
+#takuzo-glass .room-game span:not(.room-game-art){font-size:11px;opacity:.9}
 @media(prefers-reduced-motion:no-preference){#takuzo-glass .room-panel:not([hidden]){animation:room-in .35s ease-out}}
 @keyframes room-in{from{opacity:0;translate:0 10px}}
 @media(max-width:700px){
