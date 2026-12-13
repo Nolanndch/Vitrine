@@ -2,7 +2,7 @@
 // Le HTML reste la source des liens et des libellés : sans WebGL, la page garde une liste de liens classique.
 import {
   WebGLRenderer, Scene, OrthographicCamera, Vector2, Vector3, Raycaster, Group, Mesh, Points, Color,
-  BoxGeometry, CylinderGeometry, SphereGeometry, PlaneGeometry, ConeGeometry, IcosahedronGeometry, TorusGeometry, BufferGeometry, Float32BufferAttribute,
+  BoxGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, PlaneGeometry, ConeGeometry, IcosahedronGeometry, TorusGeometry, BufferGeometry, Float32BufferAttribute,
   MeshStandardMaterial, MeshBasicMaterial, PointsMaterial, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   HemisphereLight, DirectionalLight, PointLight, SpotLight, ACESFilmicToneMapping, PCFSoftShadowMap, DoubleSide, MathUtils,
 } from 'three';
@@ -27,6 +27,8 @@ function init(root) {
   const panels = new Map([...root.querySelectorAll('[data-room-panel]')].map(el => [el.dataset.roomPanel, el]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
+  const caption = root.querySelector('[data-room-caption]');
+  const captionTitle = root.querySelector('[data-room-caption-title]');
   const label = id => keys.get(id)?.textContent.trim() ?? '';
 
   // ---------- Rendu ----------
@@ -42,9 +44,10 @@ function init(root) {
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
   // fx / fy : position du point visé à l'écran (0 = centre, 0.3 = 65 % vers la droite / le bas).
-  const HOME = { target: new Vector3(0, 1.05, 0), zoom: 1, fx: 0, fy: 0 };
-  const view = { target: HOME.target.clone(), zoom: 1, fx: 0, fy: 0 };
-  const goal = { target: HOME.target.clone(), zoom: 1, fx: 0, fy: 0 };
+  // dir : direction caméra → cible (vue isométrique par défaut, vue de face pour montrer un objet).
+  const HOME = { target: new Vector3(0, 1.05, 0), dir: new Vector3(1, 0.85, 1).normalize(), zoom: 1, fx: 0, fy: 0 };
+  const view = { target: HOME.target.clone(), dir: HOME.dir.clone(), zoom: 1, fx: 0, fy: 0 };
+  const goal = { target: HOME.target.clone(), dir: HOME.dir.clone(), zoom: 1, fx: 0, fy: 0 };
   let frustum = { w: 1, h: 1 }, wide = true;
   const parallax = new Vector2();
 
@@ -229,6 +232,7 @@ function init(root) {
   for (const [x, y, z, r] of [[0.07, 0.3, 0, 0.07], [-0.03, 0.27, 0.02, 0.06], [0.03, 0.36, -0.02, 0.055]]) {
     add(new Mesh(new IcosahedronGeometry(r, 0), M.green), bonsai).position.set(x, y, z);
   }
+  interactive('bonsai', bonsai, new Vector3(-2.06, 0.97, -2.72));
 
   // Photo encadrée → page « Le studio ».
   const portraitImage = new Image(); portraitImage.decoding = 'async';
@@ -251,10 +255,12 @@ function init(root) {
 
   // Étagère de vinyles.
   box(0.9, 0.03, 0.22, M.oak, -0.85, 1.6, -2.89);
+  const vinyls = group();
   ['#c8553d', '#1d1d1f', '#e2b04a', '#46557a', '#f2efe9', '#6f8f5a'].forEach((color, i) => {
-    const record = box(0.02, 0.3, 0.3, mat(color), -1.2 + i * 0.05, 1.765, -2.86); record.rotation.z = i === 5 ? -0.35 : 0;
+    const record = box(0.02, 0.3, 0.3, mat(color), -1.2 + i * 0.05, 1.765, -2.86, vinyls); record.rotation.z = i === 5 ? -0.35 : 0;
     if (i === 5) record.position.x += 0.05;
   });
+  interactive('vinyls', vinyls, new Vector3(-1.08, 1.76, -2.86));
 
   // Affiche cyberpunk au-dessus de la télé.
   const neon = canvasTexture(300, 420, (c, w, h) => {
@@ -278,9 +284,11 @@ function init(root) {
   });
   const neonMesh = add(new Mesh(new PlaneGeometry(0.58, 0.82), new MeshBasicMaterial({ map: neon.texture, toneMapped: false })), scene, { cast: false });
   neonMesh.position.set(1.5, 1.95, -2.995);
+  interactive('neon', neonMesh, new Vector3(1.5, 1.95, -2.99));
 
   // Figurine de manga et sa boule de cristal à étoiles, sur l'étagère.
-  const figure = group(-0.6, 1.615, -2.86); figure.scale.setScalar(1.6);
+  const figureSet = group();
+  const figure = group(-0.6, 1.615, -2.86, figureSet); figure.scale.setScalar(1.6);
   const orange = mat('#f08a24'), skin = mat('#f1c9a5'), navy = mat('#25407a');
   cyl(0.05, 0.055, 0.015, M.black, 0, 0.0075, 0, figure, 20);
   for (const x of [-0.018, 0.018]) box(0.026, 0.07, 0.03, orange, x, 0.05, 0, figure);
@@ -301,7 +309,8 @@ function init(root) {
       c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 3 : 7, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill();
     }
   });
-  add(new Mesh(new SphereGeometry(0.045, 20, 14), mat('#ffffff', { map: starBall.texture, roughness: 0.15, transparent: true, opacity: 0.92 })), scene).position.set(-0.45, 1.66, -2.84);
+  add(new Mesh(new SphereGeometry(0.045, 20, 14), mat('#ffffff', { map: starBall.texture, roughness: 0.15, transparent: true, opacity: 0.92 })), figureSet).position.set(-0.45, 1.66, -2.84);
+  interactive('figure', figureSet, new Vector3(-0.54, 1.8, -2.86));
 
   // Affiche façon jeu vidéo.
   const poster = canvasTexture(280, 400, (c, w, h) => {
@@ -313,6 +322,7 @@ function init(root) {
   });
   const posterMesh = add(new Mesh(new PlaneGeometry(0.62, 0.88), mat('#ffffff', { map: poster.texture })), scene, { cast: false });
   posterMesh.position.set(0.25, 1.95, -2.995);
+  interactive('poster', posterMesh, new Vector3(0.25, 1.95, -2.99));
 
   // Horloge à l'heure réelle du visiteur.
   const clock = group(2.55, 2.35, -2.98);
@@ -320,6 +330,7 @@ function init(root) {
   const ring = add(new Mesh(new TorusGeometry(0.2, 0.015, 8, 40), M.black), clock); ring.position.z = 0.015;
   const hand = (length, width) => { const pivot = group(0, 0, 0.022, clock); box(width, length, 0.006, M.black, 0, length / 2 - 0.02, 0, pivot, { cast: false }); return pivot; };
   const hourHand = hand(0.11, 0.018), minuteHand = hand(0.16, 0.012);
+  interactive('clock', clock, new Vector3(2.55, 2.35, -2.98));
 
   // Meuble TV, télévision et console → mes jeux.
   box(1.6, 0.42, 0.48, M.oak, 1.5, 0.25, -2.74);
@@ -356,7 +367,7 @@ function init(root) {
   box(0.2, 0.004, 0.01, M.black, 0.02, 0.071, 0.08, consoleBody, { cast: false });
   add(new Mesh(new SphereGeometry(0.012, 8, 6), mat('#6fd08c', { emissive: '#3fbf6a', emissiveIntensity: 1.5 })), consoleBody, { cast: false }).position.set(-0.13, 0.04, 0.12);
   // Manette façon Xbox en plastique bleu transparent : on devine l'électronique à l'intérieur.
-  const pad = group(2.0, 0.46, -2.56, gaming); pad.rotation.y = -0.45; pad.scale.setScalar(1.35);
+  const pad = group(2.0, 0.46, -2.56); pad.rotation.y = -0.45; pad.scale.setScalar(1.35);
   const clearBlue = mat('#3d86e8', { transparent: true, opacity: 0.62, roughness: 0.12 });
   box(0.17, 0.036, 0.085, clearBlue, 0, 0.02, 0, pad);
   for (const side of [-1, 1]) {
@@ -368,7 +379,8 @@ function init(root) {
     add(new Mesh(new SphereGeometry(0.0065, 10, 8), mat(color, { roughness: 0.3 })), pad, { cast: false }).position.set(x, 0.04, z);
   }
   add(new Mesh(new SphereGeometry(0.009, 12, 8), mat('#ffffff', { emissive: '#bfe0ff', emissiveIntensity: 1 })), pad, { cast: false }).position.set(0, 0.04, -0.03);
-  interactive('console', gaming, new Vector3(1.5, 0.75, -2.7));
+  interactive('pad', pad, new Vector3(2.0, 0.5, -2.56));
+  interactive('console', gaming, new Vector3(1.5, 0.78, -2.72));
 
   // Lanterne japonaise (andon).
   const andon = group(2.62, 0, -1.6);
@@ -379,11 +391,47 @@ function init(root) {
   const andonLight = new PointLight('#ffc77a', 0, 4.5, 1.6); andonLight.position.set(2.62, 0.5, -1.6); scene.add(andonLight);
   interactive('andon', andon, new Vector3(2.5, 0.6, -1.6));
 
-  // Futon et tapis (décor).
-  box(1.7, 0.12, 2.2, M.oak, 1.65, 0.06, 1.0);
-  box(1.6, 0.16, 2.1, M.linen, 1.65, 0.2, 1.0);
-  box(1.62, 0.07, 1.35, M.indigo, 1.65, 0.31, 1.33);
-  box(0.62, 0.1, 0.36, M.white, 1.65, 0.33, 0.18);
+  // Futon : défait au départ, un clic le refait (chaque pièce passe d'une pose « en vrac » à une pose « nickel »).
+  const bed = group();
+  box(1.7, 0.12, 2.2, M.oak, 1.65, 0.06, 1.0, bed);
+  box(1.6, 0.16, 2.1, M.linen, 1.65, 0.2, 1.0, bed);
+  const unitBox = new BoxGeometry(1, 1, 1);
+  const bedParts = [
+    // Couette, pli du haut (tas froissé quand le lit est défait), oreiller.
+    [M.indigo, [1.74, 0.315, 1.5, 0, 0.18, 0.03, 1.5, 0.07, 1.05], [1.65, 0.315, 1.33, 0, 0, 0, 1.62, 0.07, 1.35]],
+    [mat('#56658c'), [1.48, 0.4, 0.84, 0.25, -0.45, 0.18, 0.95, 0.16, 0.45], [1.65, 0.36, 0.74, 0, 0, 0, 1.62, 0.03, 0.2]],
+    [M.white, [1.36, 0.34, 0.32, 0.12, 0.55, 0.12, 0.62, 0.1, 0.36], [1.65, 0.33, 0.18, 0, 0, 0, 0.62, 0.1, 0.36]],
+  ].map(([material, messy, tidy]) => { const mesh = add(new Mesh(unitBox, material), bed); mesh.userData.pose = { messy, tidy }; return mesh; });
+  interactive('bed', bed, new Vector3(1.65, 0.4, 1.0));
+
+  // Guirlande lumineuse le long des murs, en festons entre des crochets.
+  const garland = group();
+  const garlandPath = [new Vector3(-2.96, 2.74, 2.4), new Vector3(-2.96, 2.74, -2.96), new Vector3(2.85, 2.74, -2.96)];
+  const garlandPoints = [];
+  for (let i = 0; i < garlandPath.length - 1; i++) {
+    const a = garlandPath[i], b = garlandPath[i + 1], length = a.distanceTo(b), spans = Math.round(length / 1.1);
+    for (let j = 0; j < spans * 8; j++) {
+      const u = j / (spans * 8);
+      garlandPoints.push(a.clone().lerp(b, u).add(new Vector3(0, -0.13 * Math.sin(Math.PI * ((u * spans) % 1)), 0)));
+    }
+  }
+  garlandPoints.push(garlandPath.at(-1).clone());
+  const garlandCurve = new CatmullRomCurve3(garlandPoints);
+  add(new Mesh(new TubeGeometry(garlandCurve, 320, 0.006, 4), M.black), garland, { cast: false, receive: false });
+  const bulbGeometry = new SphereGeometry(0.024, 10, 8);
+  const bulbs = Array.from({ length: 46 }, (_, i) => {
+    const bulb = add(new Mesh(bulbGeometry, mat('#fff4d6', { emissive: '#ffcf7a', emissiveIntensity: 2.2 })), garland, { cast: false, receive: false });
+    bulb.position.copy(garlandCurve.getPointAt((i + 0.5) / 46)); bulb.position.y -= 0.025;
+    return bulb;
+  });
+  // Zone de clic plus large que le fil : invisible mais détectée par le rayon.
+  add(new Mesh(new TubeGeometry(garlandCurve, 120, 0.09, 6), new MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })), garland, { cast: false, receive: false });
+  interactive('garland', garland, new Vector3(-1.2, 2.6, -2.9));
+  const bulbMaterials = bulbs.map(bulb => bulb.material);
+  const garlandLights = [[-2.6, 2.45, -0.6], [0.6, 2.45, -2.6]].map(([x, y, z]) => {
+    const light = new PointLight('#ffc98a', 0, 4, 1.8); light.position.set(x, y, z); scene.add(light); return light;
+  });
+
   add(new Mesh(new CylinderGeometry(1.05, 1.05, 0.012, 48), mat('#e2ddd4')), scene, { cast: false }).position.set(-0.75, 0.006, 0.2);
 
   // Meuble bas + platine vinyle + enceintes → musique.
@@ -447,6 +495,8 @@ function init(root) {
     shutters: { value: reduced ? 1 : 0, target: reduced ? 1 : 0 },
     lamp: { value: 1, target: 1 },
     andon: { value: 0, target: 0 },
+    garland: { value: 1, target: 1 },
+    bed: { value: 0, target: 0 },
     music: false,
     shake: 0,
   };
@@ -455,12 +505,18 @@ function init(root) {
   const syncKeys = () => {
     keys.get('shutters')?.setAttribute('aria-pressed', String(state.shutters.target === 1));
     keys.get('lamp')?.setAttribute('aria-pressed', String(state.lamp.target === 1));
-    keys.get('andon')?.setAttribute('aria-pressed', String(state.andon.target === 1));
+    for (const id of ['andon', 'garland', 'bed']) keys.get(id)?.setAttribute('aria-pressed', String(state[id].target === 1));
     music_key?.setAttribute('aria-pressed', String(state.music));
   };
 
   // ---------- Caméra ----------
-  const baseDir = new Vector3(1, 0.85, 1).normalize();
+  // Vues rapprochées : direction de regard et demi-hauteur de cadrage (en mètres) pour chaque objet.
+  const FRONT = new Vector3(0.18, 0.22, 1), DESK = new Vector3(0.22, 0.6, 1), LEFT = new Vector3(1, 0.22, 0.12);
+  const SHOW = {
+    laptop: [DESK, 0.62], phone: [new Vector3(0.2, 1.4, 0.7), 0.5], photo: [FRONT, 0.5], board: [LEFT, 0.62], console: [FRONT, 0.78],
+    figure: [new Vector3(0.3, 0.2, 1), 0.36], neon: [FRONT, 0.56], poster: [FRONT, 0.58], clock: [FRONT, 0.42],
+    pad: [new Vector3(0.3, 1, 1), 0.3], bonsai: [new Vector3(0.3, 0.35, 1), 0.3], vinyls: [new Vector3(0.35, 0.2, 1), 0.32],
+  };
   function resize() {
     const { width, height } = stage.getBoundingClientRect();
     if (!width || !height) return;
@@ -470,12 +526,13 @@ function init(root) {
     wide = aspect > 1.15;
     const half = wide ? Math.max(4.1, 5.4 / aspect) : Math.max(4.4, 4.55 / aspect);
     frustum = { w: half * aspect, h: half };
-    // Grand écran : la pièce se décale à droite du texte. Mobile : elle descend sous le titre.
-    HOME.fx = wide ? 0.22 : 0; HOME.fy = wide ? 0.02 : 0.3;
-    if (!activePanel) { goal.fx = HOME.fx; goal.fy = HOME.fy; }
+    // Léger décalage pour laisser respirer le nom en haut à gauche.
+    HOME.fx = wide ? 0.1 : 0; HOME.fy = wide ? 0.02 : 0.06;
+    if (focused) frameOn(focused);
+    else { goal.fx = HOME.fx; goal.fy = HOME.fy; }
     if (!started) { view.fx = HOME.fx; view.fy = HOME.fy; }
   }
-  let activePanel = null, started = false;
+  let activePanel = null, focused = null, started = false;
   new ResizeObserver(resize).observe(stage);
   resize();
   started = true;
@@ -512,7 +569,7 @@ function init(root) {
     pointerDown = null;
     const id = pick(event.clientX, event.clientY);
     if (id) activate(id);
-    else if (activePanel) closePanel();
+    else if (focused) goHome();
   });
 
   keys.forEach((el, id) => {
@@ -521,61 +578,73 @@ function init(root) {
     el.addEventListener('focus', () => { keyboardHover = id; });
     el.addEventListener('blur', () => { if (keyboardHover === id) keyboardHover = null; });
   });
-  root.querySelectorAll('[data-room-close]').forEach(button => button.addEventListener('click', closePanel));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && activePanel) closePanel(); });
+  root.querySelectorAll('[data-room-close]').forEach(button => button.addEventListener('click', goHome));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && focused) goHome(); });
+  root.querySelectorAll('[data-room-copy]').forEach(button => {
+    const text = button.textContent;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(button.dataset.roomCopy); button.textContent = button.dataset.copied; }
+      catch { getSelection()?.selectAllChildren(button.previousElementSibling); }
+      setTimeout(() => { button.textContent = text; }, 1800);
+    });
+  });
 
-  function focusOn(id, zoom) {
-    const target = objects.get(id)?.focus;
-    if (!target) return;
-    goal.target.copy(target); goal.zoom = zoom;
-    // L'objet se place à côté du panneau : à gauche sur grand écran, en haut sur mobile.
-    goal.fx = panels.has(id) ? (wide ? -0.32 : 0) : 0; goal.fy = panels.has(id) && !wide ? -0.42 : 0;
-    if (reduced) Object.assign(view, { zoom: goal.zoom, fx: goal.fx, fy: goal.fy }), view.target.copy(goal.target);
+  // Cadre la caméra face à l'objet ; à côté du panneau s'il en a un (à gauche sur grand écran, en haut sur mobile).
+  function frameOn(id) {
+    const [dir, size] = SHOW[id];
+    goal.target.copy(objects.get(id).focus); goal.dir.copy(dir).normalize();
+    goal.zoom = Math.min(frustum.w, frustum.h) / size;
+    goal.fx = panels.has(id) && wide ? -0.32 : 0; goal.fy = panels.has(id) && !wide ? -0.42 : 0;
+    if (reduced) snap();
   }
+  function snap() { Object.assign(view, { zoom: goal.zoom, fx: goal.fx, fy: goal.fy }); view.target.copy(goal.target); view.dir.copy(goal.dir); }
   let fromKeyboard = false;
-  function openPanel(id, keyboard) {
-    if (activePanel && activePanel !== panels.get(id)) activePanel.hidden = true;
-    activePanel = panels.get(id); activePanel.hidden = false; fromKeyboard = keyboard;
-    root.classList.add('has-panel');
-    // Au clavier, le focus va sur « Fermer » ; à la souris, sur le panneau lui-même (pas d'anneau de focus parasite).
-    (keyboard ? activePanel.querySelector('[data-room-close]') : activePanel).focus({ preventScroll: true });
-  }
-  function closePanel() {
+  function hidePanel() {
     if (!activePanel) return;
-    const id = activePanel.dataset.roomPanel;
     activePanel.hidden = true; activePanel = null; root.classList.remove('has-panel');
-    goal.target.copy(HOME.target); goal.zoom = HOME.zoom; goal.fx = HOME.fx; goal.fy = HOME.fy;
-    if (fromKeyboard) keys.get(id)?.focus({ preventScroll: true });
-    else document.activeElement?.blur();
   }
-  function go(id, delay) {
-    const href = keys.get(id)?.getAttribute('href');
-    if (href) setTimeout(() => { location.href = href; }, reduced ? 0 : delay);
+  function show(id, keyboard) {
+    hidePanel();
+    focused = id; fromKeyboard = keyboard; frameOn(id);
+    root.classList.add('is-focused');
+    const panel = panels.get(id);
+    caption.hidden = !!panel;
+    if (panel) {
+      activePanel = panel; panel.hidden = false; root.classList.add('has-panel');
+      // Au clavier, le focus va sur « Fermer » ; à la souris, sur le panneau lui-même (pas d'anneau de focus parasite).
+      (keyboard ? panel.querySelector('[data-room-close]') : panel).focus({ preventScroll: true });
+    } else {
+      captionTitle.textContent = label(id);
+    }
   }
+  function goHome() {
+    const id = focused;
+    hidePanel(); caption.hidden = true; focused = null; root.classList.remove('is-focused');
+    goal.target.copy(HOME.target); goal.dir.copy(HOME.dir); goal.zoom = HOME.zoom; goal.fx = HOME.fx; goal.fy = HOME.fy;
+    if (reduced) snap();
+    if (id && fromKeyboard) keys.get(id)?.focus({ preventScroll: true });
+    else if (root.contains(document.activeElement)) document.activeElement.blur();
+  }
+  const toggle = key => { state[key].target = state[key].target ? 0 : 1; };
 
   function activate(id, keyboard = false) {
     markInteracted();
-    switch (id) {
-      case 'laptop': focusOn('laptop', coarse ? 2 : 2.2); openPanel('laptop', keyboard); break;
-      case 'console': focusOn('console', coarse ? 1.9 : 2.1); openPanel('console', keyboard); break;
-      case 'phone': state.shake = 1; focusOn('phone', 3); go('phone', 650); break;
-      case 'photo': focusOn('photo', 2.8); go('photo', 600); break;
-      case 'board': focusOn('board', 2.4); go('board', 600); break;
-      case 'shutters': state.shutters.target = state.shutters.target ? 0 : 1; break;
-      case 'lamp': state.lamp.target = state.lamp.target ? 0 : 1; break;
-      case 'andon': state.andon.target = state.andon.target ? 0 : 1; break;
-      case 'music':
-        state.music = !state.music;
-        state.music ? music.play() : music.stop();
-        break;
-    }
+    if (SHOW[id]) {
+      // Recliquer sur l'objet montré ramène à la vue d'ensemble.
+      if (focused === id) goHome(); else show(id, keyboard);
+      if (id === 'phone') state.shake = 1;
+    } else if (id === 'music') {
+      state.music = !state.music;
+      state.music ? music.play() : music.stop();
+    } else if (state[id]) toggle(id);
     syncKeys();
   }
 
   // ---------- Boucle ----------
   const ease = t => t * t * (3 - 2 * t);
-  const tmp = new Vector3();
-  const white = new Color('#ffffff');
+  const tmp = new Vector3(), UP = new Vector3(0, 1, 0);
+  const white = new Color('#ffffff'), bulbGlow = new Color();
+  let bedReady = false;
   let last = performance.now(), elapsed = 0, running = true, frame = 0, blinkTimer = 0, shotTimer = 0;
 
   function tick(now) {
@@ -612,6 +681,26 @@ function init(root) {
     lampBulb.material.emissiveIntensity = 2;
     setGlow(paper.material, new Color('#ffc77a').multiplyScalar(0.05 + state.andon.value * 0.95));
 
+    // Guirlande : scintillement léger, coupé si l'animation est réduite.
+    const g = state.garland; g.value += (g.target - g.value) * (reduced ? 1 : Math.min(1, dt * 6));
+    garlandLights.forEach(light => { light.intensity = 1.4 * g.value; });
+    bulbMaterials.forEach((material, i) => {
+      const twinkle = reduced ? 1 : 0.78 + 0.22 * Math.sin(elapsed * 2.2 + i * 1.7);
+      bulbGlow.set('#ffcf7a').multiplyScalar(0.04 + 0.96 * g.value * twinkle); setGlow(material, bulbGlow);
+    });
+
+    // Lit : chaque pièce glisse vers sa pose avec un petit rebond.
+    const b = state.bed;
+    if (Math.abs(b.target - b.value) > 0.0005 || !bedReady) {
+      bedReady = true;
+      b.value += (b.target - b.value) * (reduced ? 1 : Math.min(1, dt * 3));
+      const t = ease(MathUtils.clamp(b.value, 0, 1)), hop = reduced ? 0 : Math.sin(t * Math.PI) * 0.14;
+      bedParts.forEach(mesh => {
+        const { messy, tidy } = mesh.userData.pose, v = messy.map((m, i) => MathUtils.lerp(m, tidy[i], t));
+        mesh.position.set(v[0], v[1] + hop, v[2]); mesh.rotation.set(v[3], v[4], v[5]); mesh.scale.set(v[6], v[7], v[8]);
+      });
+    }
+
     // Poussière visible seulement quand le soleil entre.
     const positions = dustGeometry.attributes.position.array;
     dustSeed.forEach(([a, b, c, phase], i) => {
@@ -647,10 +736,10 @@ function init(root) {
     if (state.shake > 0) { state.shake = Math.max(0, state.shake - dt * 1.6); phone.rotation.y = -0.35 + Math.sin(elapsed * 60) * 0.08 * state.shake; }
 
     // Caméra : déplacement doux vers l'objet ciblé et léger effet de parallaxe.
-    view.target.lerp(goal.target, k);
+    view.target.lerp(goal.target, k); view.dir.lerp(goal.dir, k).normalize();
     for (const key of ['zoom', 'fx', 'fy']) view[key] += (goal[key] - view[key]) * k;
-    const yaw = reduced || coarse ? 0 : parallax.x * 0.05, pitch = reduced || coarse ? 0 : parallax.y * 0.03;
-    tmp.copy(baseDir).applyAxisAngle(new Vector3(0, 1, 0), yaw); tmp.y += pitch;
+    const sway = reduced || coarse ? 0 : focused ? 0.4 : 1;
+    tmp.copy(view.dir).applyAxisAngle(UP, parallax.x * 0.05 * sway); tmp.y += parallax.y * 0.03 * sway;
     camera.position.copy(view.target).addScaledVector(tmp.normalize(), 20);
     camera.lookAt(view.target);
     const dx = frustum.w / view.zoom, dy = frustum.h / view.zoom, cx = -view.fx * dx, cy = view.fy * dy;

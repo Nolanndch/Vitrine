@@ -74,30 +74,37 @@
   </script>
 
 </head>
-<body id="takuzo-glass" class="room-page"><div class="g-scene" aria-hidden="true"></div>
+<body id="takuzo-glass" class="room-page">
 <a class="skip-link" href="#main-content">Aller au contenu principal</a>
-    <header class="g-header">
-      <a href="index.html" class="g-brand g-glass" translate="no" aria-label="Takuzo — Accueil"><span class="g-mark" aria-hidden="true">拓</span><span>Takuzo</span></a>
-      <nav class="g-nav g-glass" aria-label="Navigation principale"><a href="services.html">Services</a><a href="projets.html">Projets</a><a href="tarifs.html">Tarifs</a><a class="g-contact" href="contact.html">Contact</a></nav>
-      <a href="en/index.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('takuzo_lang','en')}catch(e){}" class="g-lang g-glass" aria-label="EN – English version">EN</a>
-    </header>
 <main id="main-content" class="room" data-room>
   <div class="room-intro">
-    <p class="room-kicker">Nolann Duchaussoy · Takuzo</p>
-    <h1>Je crée des boutiques Shopify et des sites web.</h1>
-    <p class="room-hint" data-room-hint>Bienvenue dans ma chambre. Cliquez sur les objets pour l’explorer.</p>
+    <h1>Nolann Duchaussoy</h1>
+    <p class="room-kicker">Boutiques Shopify & sites web · <span translate="no">Takuzo</span></p>
   </div>
+  <a class="room-lang" href="en/index.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('takuzo_lang','en')}catch(e){}" aria-label="EN – English version">EN</a>
+  <p class="room-hint" data-room-hint>Bienvenue dans ma chambre. Cliquez partout pour l’explorer.</p>
+  <a class="room-legal" href="mentions-legales.html">Mentions légales</a>
   <div class="room-stage" data-room-stage aria-hidden="true"><div class="room-tip" data-room-tip hidden></div></div>
+  <p class="room-caption" data-room-caption hidden><strong data-room-caption-title></strong><span>Cliquez ailleurs pour revenir.</span></p>
   <nav class="room-keys" aria-label="Objets de la chambre">
     <a href="projets.html" data-room-object="laptop">Ordinateur : mes sites</a>
     <a href="#room-games" data-room-object="console">Console : mes jeux</a>
     <a href="contact.html" data-room-object="phone">Téléphone : me contacter</a>
     <a href="studio.html" data-room-object="photo">Photo : qui je suis</a>
-    <a href="services.html" data-room-object="board">Tableau : services et tarifs</a>
+    <a href="tarifs.html" data-room-object="board">Tableau : services et tarifs</a>
     <button type="button" data-room-object="shutters" hidden>Volets : ouvrir ou fermer</button>
     <button type="button" data-room-object="lamp" hidden>Lampe : allumer ou éteindre</button>
     <button type="button" data-room-object="andon" hidden>Lanterne : allumer ou éteindre</button>
+    <button type="button" data-room-object="garland" hidden>Guirlande : allumer ou éteindre</button>
+    <button type="button" data-room-object="bed" hidden>Lit : faire ou défaire</button>
     <button type="button" data-room-object="music" hidden>Platine : musique</button>
+    <button type="button" data-room-object="figure" hidden>Figurine Dragon Ball</button>
+    <button type="button" data-room-object="neon" hidden>Affiche cyberpunk</button>
+    <button type="button" data-room-object="poster" hidden>Affiche Takuzo</button>
+    <button type="button" data-room-object="clock" hidden>Horloge à votre heure</button>
+    <button type="button" data-room-object="pad" hidden>Manette Xbox bleue</button>
+    <button type="button" data-room-object="bonsai" hidden>Bonsaï</button>
+    <button type="button" data-room-object="vinyls" hidden>Vinyles</button>
   </nav>
   <section class="room-panel" id="room-sites" data-room-panel="laptop" tabindex="-1" hidden aria-labelledby="room-sites-title">
     <div class="room-panel-top"><h2 id="room-sites-title">Mes sites</h2><button type="button" class="room-close" data-room-close aria-label="Fermer">×</button></div>
@@ -117,9 +124,34 @@
       <li><div class="room-item"><img src="images/the-beginning-of-the-end.webp" width="640" height="360" alt="" loading="lazy"><span><strong translate="no">The Beginning of the End</strong><span>Survie en 3D isométrique dans un monde généré à l’infini : fouiller, s’orienter, tenir face à la météo.</span><span class="room-tag">En développement · Godot 4</span></span></div></li>
     </ul>
   </section>
+  <section class="room-panel" id="room-contact" data-room-panel="phone" tabindex="-1" hidden aria-labelledby="room-contact-title">
+    <div class="room-panel-top"><h2 id="room-contact-title">Me contacter</h2><button type="button" class="room-close" data-room-close aria-label="Fermer">×</button></div>
+    <p>Un projet, une question ? Écrivez-moi, je réponds sous 24 h.</p>
+    <div class="room-mail"><a href="mailto:nolann.duchaussoy.pro@gmail.com">nolann.duchaussoy.pro@gmail.com</a><button type="button" data-room-copy="nolann.duchaussoy.pro@gmail.com" data-copied="Copié">Copier</button></div>
+    <p class="room-links"><a class="text-link" href="contact.html">Formulaire de contact <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Nolanndch" target="_blank" rel="noopener noreferrer"><span translate="no">GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a></p>
+  </section>
+  <section class="room-panel" id="room-about" data-room-panel="photo" tabindex="-1" hidden aria-labelledby="room-about-title">
+    <div class="room-panel-top"><h2 id="room-about-title">Qui je suis</h2><button type="button" class="room-close" data-room-close aria-label="Fermer">×</button></div>
+    <p>Je m’appelle Nolann, fondateur de <span translate="no">Takuzo</span>. Je conçois des boutiques Shopify et des sites sur mesure pour les marques indépendantes et les créateurs qui sortent leurs collections par drops.</p>
+    <dl class="room-facts">
+      <div><dt>Passions</dt><dd>Jeux vidéo, musique, Japon</dd></div>
+      <div><dt>Technologies</dt><dd>Liquid, Shopify, React, Next.js, Tailwind</dd></div>
+      <div><dt>Interlocuteur</dt><dd>Une seule personne, du brief à la mise en ligne</dd></div>
+    </dl>
+    <a class="text-link" href="studio.html">Le studio <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="room-panel" id="room-offers" data-room-panel="board" tabindex="-1" hidden aria-labelledby="room-offers-title">
+    <div class="room-panel-top"><h2 id="room-offers-title">Services et tarifs</h2><button type="button" class="room-close" data-room-close aria-label="Fermer">×</button></div>
+    <ul class="room-prices">
+      <li><span>Sections Shopify</span><strong>dès 20 €</strong></li>
+      <li><span>Retouches & refonte</span><strong>dès 150 €</strong></li>
+      <li><span>Boutique Shopify complète</span><strong>dès 400 €</strong></li>
+      <li><span>Site web sur mesure</span><strong>dès 450 €</strong></li>
+      <li><span>Application web</span><strong>sur devis</strong></li>
+    </ul>
+    <p class="room-links"><a class="text-link" href="tarifs.html#simulateur">Simuler mon projet <span aria-hidden="true">↗</span></a><a class="text-link" href="services.html">Les services <span aria-hidden="true">↗</span></a></p>
+  </section>
 </main>
-<footer class="g-footer"><span>© 2026 Nolann Duchaussoy · Takuzo</span><nav aria-label="Pied de page"><a href="studio.html">Le studio</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a></nav>
-<span>Paris · Projets à distance</span></footer>
 <script src="js/site.js" defer></script>
 <script type="module" src="js/room.js?v=1"></script>
 </body>
