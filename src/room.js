@@ -468,10 +468,10 @@ function init(root) {
     const aspect = width / height;
     // La pièce doit tenir entière, en largeur sur mobile comme en hauteur sur grand écran.
     wide = aspect > 1.15;
-    const half = wide ? Math.max(3.9, 5.2 / aspect) : Math.max(4.6, 5.2 / aspect);
+    const half = wide ? Math.max(4.1, 5.4 / aspect) : Math.max(4.4, 4.55 / aspect);
     frustum = { w: half * aspect, h: half };
     // Grand écran : la pièce se décale à droite du texte. Mobile : elle descend sous le titre.
-    HOME.fx = wide ? 0.26 : 0; HOME.fy = wide ? 0.04 : 0.24;
+    HOME.fx = wide ? 0.22 : 0; HOME.fy = wide ? 0.02 : 0.3;
     if (!activePanel) { goal.fx = HOME.fx; goal.fy = HOME.fy; }
     if (!started) { view.fx = HOME.fx; view.fy = HOME.fy; }
   }

@@ -518,3 +518,10 @@ button:disabled{cursor:default;opacity:.45}
  #takuzo-glass .room-keys{padding:0 20px}
  #takuzo-glass .room-panel{top:auto;right:12px;bottom:12px;left:12px;width:auto;max-height:62%;transform:none}
 }
+/* Accueil plein écran : la chambre occupe toute la fenêtre, l'en-tête flotte au-dessus. */
+#takuzo-glass.room-page .g-header{position:absolute;top:0;right:0;left:0;z-index:4}
+#takuzo-glass.room-page .room{flex:none;height:100svh;min-height:560px;background:radial-gradient(120% 90% at 60% 55%,#ffffff 0%,#f3efe8 60%,#e9e3d9 100%)}
+#takuzo-glass.room-page .room-intro{position:absolute;top:118px;left:0;right:0;padding-top:0}
+@media(max-width:700px){
+ #takuzo-glass.room-page .room-intro{top:132px}
+}
