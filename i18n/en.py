@@ -420,8 +420,12 @@ KEEP = {
 from glass_en import T as GLASS_T, KEEP as GLASS_KEEP
 T.update(GLASS_T)
 KEEP.update(GLASS_KEEP)
+from room_en import T as ROOM_T, KEEP as ROOM_KEEP
+T.update(ROOM_T)
+KEEP.update(ROOM_KEEP)
 
 JS = [
+('data-copied="Copié"', 'data-copied="Copied"'),
 ("'3 jours à 1 semaine'", "'3 days to 1 week'"),
 ("'1 à 2 semaines'", "'1 to 2 weeks'"),
 ('"1 à 2 semaines"', '"1 to 2 weeks"'),

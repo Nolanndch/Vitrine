@@ -518,4 +518,64 @@ button:disabled{cursor:default;opacity:.45}
 @media(max-width:360px){#takuzo-glass .g-panel{padding:20px 16px}#takuzo-glass .page-wrap{padding-left:14px;padding-right:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#takuzo-glass .g-preview-image{transition:none}}
 
+/* Accueil : chambre voxel (js/room/room.js). Sans JS, les objets restent des liens lisibles. */
+#takuzo-glass.room-page{overflow:hidden}
+#takuzo-glass .room{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(120% 90% at 60% 55%,#fff 0,#f4efe7 60%,#e8e0d3 100%)}
+#takuzo-glass .room-intro{position:absolute;top:28px;left:32px;z-index:1;pointer-events:none;transition:opacity .4s}
+#takuzo-glass .room-intro h1{font-size:22px;line-height:1.2;letter-spacing:-.03em;font-weight:600;color:#1d1d1f}
+#takuzo-glass .room-kicker{margin-top:4px;font-size:13px;color:#5f5f5f}
+#takuzo-glass .room-lang,#takuzo-glass .room-legal{position:absolute;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#4f4f4f;text-decoration:underline;text-underline-offset:4px}
+#takuzo-glass .room-lang{top:20px;right:32px;font-weight:600}
+#takuzo-glass .room-legal{right:32px;bottom:12px}
+#takuzo-glass .room-hint{position:absolute;left:32px;bottom:24px;z-index:1;max-width:34ch;font-size:14px;color:#4f4f4f;pointer-events:none;transition:opacity .6s}
+#takuzo-glass .room:not(.is-ready) .room-hint,#takuzo-glass .room-hint.is-done,#takuzo-glass .room.is-focused :is(.room-hint,.room-intro,.room-legal){opacity:0;pointer-events:none}
+#takuzo-glass .room-stage{position:absolute;inset:0;z-index:0}
+#takuzo-glass .room-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#takuzo-glass .room-stage canvas.is-pointing{cursor:pointer}
+#takuzo-glass .room-stage canvas.is-dragging{cursor:grabbing}
+#takuzo-glass .room-tip{position:absolute;z-index:2;pointer-events:none;padding:7px 12px;border-radius:999px;background:#181818;color:#fff;font-size:12px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px))}
+#takuzo-glass .room-keys{position:absolute;top:96px;left:0;z-index:1;display:flex;flex-wrap:wrap;gap:0 20px;max-width:640px;padding:0 32px}
+#takuzo-glass .room-keys :is(a,button){min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-size:14px;color:#222;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#takuzo-glass .room-keys [aria-pressed=true]{font-weight:600}
+#takuzo-glass .room.is-ready .room-keys:not(:focus-within){width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#takuzo-glass .room.is-ready .room-keys:focus-within{top:auto;left:50%;bottom:16px;z-index:3;width:max-content;max-width:calc(100% - 32px);padding:4px 18px;justify-content:center;border-radius:24px;background:#ffffffeb;box-shadow:0 8px 30px #00000014;transform:translateX(-50%)}
+#takuzo-glass .room-panel{position:absolute;z-index:3;top:50%;right:max(24px,calc(50% - 616px));width:min(380px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;padding:22px;border:1px solid #fff;border-radius:26px;background:#ffffffee;box-shadow:0 20px 60px #0000001a;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateY(-50%)}
+#takuzo-glass .room-panel:target{display:block}
+#takuzo-glass .room-panel:focus{outline:none}
+#takuzo-glass .room-panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#takuzo-glass .room-panel h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+#takuzo-glass .room-panel p{font-size:15px;line-height:1.6;color:#555}
+#takuzo-glass .room-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f1f1f1;font-size:22px;line-height:1;color:#222;cursor:pointer}
+#takuzo-glass .room-close:hover{background:#e6e6e6}
+#takuzo-glass .room-projects{display:grid;gap:4px;margin:0 0 6px;padding:0;list-style:none}
+#takuzo-glass .room-projects :is(a,.room-item){display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:14px;padding:8px;border-radius:16px}
+#takuzo-glass .room-projects a:hover{background:#f3f3f3}
+#takuzo-glass .room-projects img{width:88px;height:56px;object-fit:cover;object-position:top;border-radius:10px;background:#eee}
+#takuzo-glass .room-projects strong{display:block;font-size:15px;font-weight:600;color:#222}
+#takuzo-glass .room-projects span span{display:block;font-size:13px;line-height:1.45;color:#5f5f5f}
+#takuzo-glass .room-projects .room-tag{margin-top:4px;font-size:12px;font-weight:600;color:#333}
+#takuzo-glass .room-projects .room-tag span{display:inline;font:inherit;color:inherit}
+#takuzo-glass .room-mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0}
+#takuzo-glass .room-mail a{font-weight:600;color:#1d1d1f;overflow-wrap:anywhere}
+#takuzo-glass .room-mail button{min-height:44px;padding:0 14px;border:1px solid #ddd;border-radius:10px;background:#fff;font:inherit;font-size:13px;color:#222;cursor:pointer}
+#takuzo-glass .room-mail button:hover{background:#f3f3f3}
+#takuzo-glass .room-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+#takuzo-glass .room-facts{display:grid;gap:10px;margin:14px 0 16px}
+#takuzo-glass .room-facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b}
+#takuzo-glass .room-facts dd{font-size:14px;color:#222}
+#takuzo-glass .room-prices{margin:0 0 14px;padding:0;list-style:none}
+#takuzo-glass .room-prices li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;color:#333}
+#takuzo-glass .room-prices strong{flex:none;font-weight:600;color:#1d1d1f}
+@keyframes room-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){#takuzo-glass .room-panel:not([hidden]){animation:room-in .3s ease-out}}
+@media(max-width:700px){
+ #takuzo-glass .room-intro{top:18px;left:20px}
+ #takuzo-glass .room-intro h1{font-size:19px}
+ #takuzo-glass .room-lang{top:10px;right:20px}
+ #takuzo-glass .room-hint{left:20px;right:20px;bottom:44px}
+ #takuzo-glass .room-legal{right:auto;left:20px;bottom:0}
+ #takuzo-glass .room-keys{top:80px;padding:0 20px}
+ #takuzo-glass .room-panel{top:auto;right:12px;bottom:12px;left:12px;width:auto;max-height:58%;transform:none}
+}
+
 @tailwind utilities;
